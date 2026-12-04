@@ -1,657 +1,744 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f7f6f2">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
 
-  <title>Member Login | Lens Circle</title>
-  <meta name="description" content="Sign in to your Lens Circle member account.">
+<title>Member Login | Lens Circle</title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
 
-  <style>
-    :root {
-      --paper:#f7f6f2;
-      --white:#fff;
-      --ink:#252722;
-      --muted:#777970;
-      --line:#e7e4dc;
-      --accent:#a85e42;
-      --serif:"Playfair Display",Georgia,serif;
-      --sans:"DM Sans",Arial,sans-serif;
-    }
+<style>
+:root {
+    --black: #090909;
+    --surface: #111110;
+    --surface-2: #181816;
+    --ivory: #eeeae0;
+    --muted: #929087;
+    --gold: #bca47a;
+    --border: rgba(255,255,255,.12);
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'DM Sans', Arial, sans-serif;
+}
 
-    * {
-      box-sizing:border-box;
-      margin:0;
-      padding:0;
-    }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-    body {
-      min-height:100vh;
-      background:var(--paper);
-      color:var(--ink);
-      font-family:var(--sans);
-    }
+body {
+    min-height: 100vh;
+    background: var(--black);
+    color: var(--ivory);
+    font-family: var(--sans);
+}
 
-    a {
-      color:inherit;
-      text-decoration:none;
-    }
+a {
+    color: inherit;
+    text-decoration: none;
+}
 
-    button,input {
-      font:inherit;
-    }
+button, input {
+    font: inherit;
+}
 
-    .navbar {
-      height:76px;
-      border-bottom:1px solid var(--line);
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      padding:0 6%;
-    }
+.navbar {
+    height: 78px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+}
 
-    .brand {
-      font-family:var(--serif);
-      font-size:26px;
-      font-weight:700;
-    }
+.brand {
+    font-family: var(--serif);
+    font-size: 30px;
+    letter-spacing: 1px;
+}
 
-    .brand span {
-      color:var(--accent);
-    }
+.brand span {
+    color: var(--gold);
+}
 
-    .back-link {
-      font-size:12px;
-      color:var(--muted);
-    }
+.back-link {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 1px;
+}
 
+.back-link:hover {
+    color: var(--gold);
+}
+
+.main {
+    min-height: calc(100vh - 130px);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+.visual-panel {
+    min-height: 680px;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    padding: 8%;
+    background:
+        linear-gradient(
+            0deg,
+            rgba(0,0,0,.88),
+            rgba(0,0,0,.05)
+        ),
+        url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1600&q=90")
+        center/cover;
+}
+
+.visual-content {
+    max-width: 490px;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 22px;
+}
+
+.visual-content h1 {
+    font-family: var(--serif);
+    font-size: clamp(48px, 6vw, 76px);
+    line-height: 1;
+    font-weight: 400;
+    margin-bottom: 24px;
+}
+
+.visual-content p {
+    color: #d0cec5;
+    font-size: 13px;
+    line-height: 1.9;
+    max-width: 420px;
+}
+
+.login-panel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 55px 35px;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 410px;
+}
+
+.login-heading {
+    margin-bottom: 38px;
+}
+
+.login-heading h2 {
+    font-family: var(--serif);
+    font-size: 57px;
+    font-weight: 400;
+    line-height: 1;
+    margin-bottom: 15px;
+}
+
+.login-heading p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.form-group {
+    margin-bottom: 23px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 11px;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #d4d0c5;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 16px;
+    border: 1px solid var(--border);
+    outline: none;
+    background: var(--surface);
+    color: var(--ivory);
+    font-size: 12px;
+    transition: border .2s;
+}
+
+.form-group input:focus {
+    border-color: var(--gold);
+}
+
+.form-group input::placeholder {
+    color: #65645e;
+}
+
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper input {
+    padding-right: 70px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--gold);
+    font-size: 10px;
+    cursor: pointer;
+}
+
+.form-options {
+    display: flex;
+    justify-content: flex-end;
+    margin: -5px 0 25px;
+}
+
+.form-options a {
+    color: var(--gold);
+    font-size: 11px;
+}
+
+.submit-button {
+    width: 100%;
+    padding: 17px;
+    background: var(--gold);
+    color: #111;
+    border: 1px solid var(--gold);
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: .25s;
+}
+
+.submit-button:hover {
+    background: transparent;
+    color: var(--gold);
+}
+
+.submit-button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.status {
+    display: none;
+    margin-top: 18px;
+    padding: 14px;
+    font-size: 11px;
+    line-height: 1.7;
+    border: 1px solid var(--border);
+}
+
+.status.show {
+    display: block;
+}
+
+.status.error {
+    color: #ffaaa0;
+    border-color: #773d35;
+    background: #241311;
+}
+
+.status.success {
+    color: #b8e3bc;
+    border-color: #315b37;
+    background: #111f13;
+}
+
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 30px 0;
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.divider::before,
+.divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+}
+
+.register-text {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.register-text a {
+    color: var(--gold);
+    margin-left: 5px;
+}
+
+.security-note {
+    border-top: 1px solid var(--border);
+    padding-top: 23px;
+    margin-top: 35px;
+    text-align: center;
+    font-size: 10px;
+    color: var(--muted);
+    line-height: 2;
+}
+
+.security-note a {
+    color: var(--gold);
+}
+
+.footer {
+    padding: 20px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+@media(max-width:850px) {
     .main {
-      min-height:calc(100vh - 76px);
-      display:grid;
-      grid-template-columns:1fr 1fr;
+        grid-template-columns: 1fr;
     }
 
     .visual-panel {
-      min-height:680px;
-      background:
-        linear-gradient(rgba(22,24,20,.25),rgba(22,24,20,.72)),
-        url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1400&q=85")
-        center/cover;
-      display:flex;
-      align-items:flex-end;
-      padding:65px;
-      color:white;
-    }
-
-    .visual-content {
-      max-width:480px;
-    }
-
-    .eyebrow {
-      font-size:10px;
-      font-weight:700;
-      letter-spacing:2.5px;
-      text-transform:uppercase;
-      color:#d69a7e;
-      margin-bottom:18px;
-    }
-
-    .visual-content h1 {
-      font-family:var(--serif);
-      font-size:clamp(42px,5vw,64px);
-      font-weight:500;
-      line-height:1.1;
-      margin-bottom:18px;
-    }
-
-    .visual-content p {
-      font-size:13px;
-      color:#e0e0da;
-      line-height:1.8;
+        min-height: 340px;
+        padding: 40px;
     }
 
     .login-panel {
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      padding:55px 35px;
+        padding: 55px 25px;
+    }
+}
+
+@media(max-width:480px) {
+    .navbar {
+        height: 68px;
+        padding: 0 20px;
     }
 
-    .login-card {
-      width:100%;
-      max-width:420px;
+    .brand {
+        font-size: 25px;
     }
 
-    .login-heading {
-      margin-bottom:34px;
+    .visual-panel {
+        min-height: 280px;
+        padding: 28px;
     }
 
-    .login-heading .eyebrow {
-      color:var(--accent);
+    .visual-content h1 {
+        font-size: 49px;
     }
 
     .login-heading h2 {
-      font-family:var(--serif);
-      font-weight:500;
-      font-size:43px;
-      margin-bottom:10px;
+        font-size: 47px;
     }
-
-    .login-heading p {
-      color:var(--muted);
-      font-size:12px;
-      line-height:1.7;
-    }
-
-    .form-group {
-      margin-bottom:20px;
-    }
-
-    .form-group label {
-      display:block;
-      font-size:11px;
-      font-weight:700;
-      margin-bottom:9px;
-    }
-
-    .form-group input {
-      width:100%;
-      padding:15px;
-      border:1px solid var(--line);
-      background:white;
-      outline:none;
-      font-size:13px;
-      color:var(--ink);
-    }
-
-    .form-group input:focus {
-      border-color:var(--accent);
-    }
-
-    .password-wrapper {
-      position:relative;
-    }
-
-    .password-wrapper input {
-      padding-right:70px;
-    }
-
-    .toggle-password {
-      position:absolute;
-      right:13px;
-      top:50%;
-      transform:translateY(-50%);
-      border:0;
-      background:transparent;
-      color:var(--accent);
-      font-size:10px;
-      font-weight:700;
-      cursor:pointer;
-    }
-
-    .form-options {
-      display:flex;
-      justify-content:flex-end;
-      margin:-4px 0 23px;
-    }
-
-    .form-options a {
-      font-size:11px;
-      color:var(--accent);
-    }
-
-    .submit-button {
-      width:100%;
-      border:0;
-      background:var(--ink);
-      color:white;
-      padding:16px;
-      font-size:12px;
-      font-weight:700;
-      cursor:pointer;
-    }
-
-    .submit-button:hover {
-      background:var(--accent);
-    }
-
-    .submit-button:disabled {
-      opacity:.65;
-      cursor:not-allowed;
-    }
-
-    .status {
-      display:none;
-      margin-top:17px;
-      padding:12px 14px;
-      font-size:11px;
-      line-height:1.6;
-      border:1px solid var(--line);
-    }
-
-    .status.error {
-      display:block;
-      background:#fff2ef;
-      color:#a33c2c;
-      border-color:#efd0c8;
-    }
-
-    .status.success {
-      display:block;
-      background:#eff7ef;
-      color:#32633a;
-      border-color:#cfe2cf;
-    }
-
-    .divider {
-      display:flex;
-      align-items:center;
-      gap:15px;
-      color:#aaa99f;
-      font-size:10px;
-      margin:27px 0;
-    }
-
-    .divider::before,
-    .divider::after {
-      content:"";
-      flex:1;
-      height:1px;
-      background:var(--line);
-    }
-
-    .register-text {
-      text-align:center;
-      font-size:12px;
-      color:var(--muted);
-    }
-
-    .register-text a {
-      color:var(--accent);
-      font-weight:700;
-    }
-
-    .security-note {
-      margin-top:35px;
-      border-top:1px solid var(--line);
-      padding-top:20px;
-      font-size:10px;
-      color:var(--muted);
-      text-align:center;
-      line-height:1.8;
-    }
-
-    .security-note a {
-      color:var(--accent);
-    }
-
-    .footer-note {
-      text-align:center;
-      padding:18px;
-      font-size:10px;
-      color:var(--muted);
-      border-top:1px solid var(--line);
-    }
-
-    @media(max-width:850px) {
-      .main {
-        grid-template-columns:1fr;
-      }
-
-      .visual-panel {
-        min-height:280px;
-        padding:35px;
-      }
-
-      .visual-content h1 {
-        font-size:42px;
-      }
-
-      .login-panel {
-        padding:45px 25px;
-      }
-    }
-
-    @media(max-width:480px) {
-      .navbar {
-        height:66px;
-        padding:0 20px;
-      }
-
-      .brand {
-        font-size:23px;
-      }
-
-      .visual-panel {
-        min-height:240px;
-        padding:28px;
-      }
-
-      .visual-content h1 {
-        font-size:36px;
-      }
-
-      .login-heading h2 {
-        font-size:36px;
-      }
-
-      .login-panel {
-        padding:40px 22px;
-      }
-    }
-  </style>
+}
+</style>
 </head>
 
 <body>
 
 <header class="navbar">
-  <a href="../index.html" class="brand">
-    Lens <span>Circle</span>
-  </a>
+    <a href="../index.html" class="brand">
+        LENS <span>CIRCLE</span>
+    </a>
 
-  <a href="../index.html" class="back-link">
-    ← Back to website
-  </a>
+    <a href="../index.html" class="back-link">
+        ← BACK TO WEBSITE
+    </a>
 </header>
 
 <main class="main">
 
-  <section class="visual-panel">
-    <div class="visual-content">
-      <div class="eyebrow">Welcome back</div>
+    <section class="visual-panel">
+        <div class="visual-content">
 
-      <h1>Your world.<br>Your perspective.</h1>
+            <div class="eyebrow">
+                The Photography Collective
+            </div>
 
-      <p>
-        Continue exploring photography, connecting with
-        creators and participating in the Lens Circle community.
-      </p>
-    </div>
-  </section>
+            <h1>Your world.<br>Your perspective.</h1>
 
-  <section class="login-panel">
-    <div class="login-card">
+            <p>
+                A place for photographers who see beyond
+                the ordinary. Discover creative perspectives,
+                share your work and become part of Lens Circle.
+            </p>
 
-      <div class="login-heading">
-        <div class="eyebrow">Member access</div>
-        <h2>Sign in.</h2>
-        <p>Enter your account details to continue.</p>
-      </div>
+        </div>
+    </section>
 
-      <form id="loginForm">
+    <section class="login-panel">
 
-        <div class="form-group">
-          <label for="email">Email address</label>
-          <input
-            type="email"
-            id="email"
-            autocomplete="username"
-            placeholder="Enter your email address"
-            required>
+        <div class="login-card">
+
+            <div class="login-heading">
+
+                <div class="eyebrow">
+                    Exclusive Member Access
+                </div>
+
+                <h2>Welcome back.</h2>
+
+                <p>
+                    Sign in to access your private Lens Circle
+                    membership space.
+                </p>
+
+            </div>
+
+            <form id="loginForm">
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        autocomplete="username"
+                        placeholder="Your registered email"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <div class="password-wrapper">
+
+                        <input
+                            type="password"
+                            id="password"
+                            autocomplete="current-password"
+                            placeholder="Enter your password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="toggle-password"
+                            id="togglePassword"
+                        >
+                            SHOW
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="form-options">
+
+                    <a href="#" id="forgotPassword">
+                        Forgot password?
+                    </a>
+
+                </div>
+
+                <button
+                    type="submit"
+                    class="submit-button"
+                    id="submitButton"
+                >
+                    Sign In →
+                </button>
+
+                <div
+                    class="status"
+                    id="statusMessage"
+                    role="status"
+                    aria-live="polite"
+                ></div>
+
+            </form>
+
+            <div class="divider">
+                NEW TO THE CIRCLE?
+            </div>
+
+            <p class="register-text">
+                Don't have an account?
+
+                <a href="register.html">
+                    Create an account
+                </a>
+            </p>
+
+            <div class="security-note">
+
+                Your account is protected through secure
+                authentication.
+
+                <br><br>
+
+                <a href="../legal/privacy.html">
+                    Privacy Policy
+                </a>
+
+                ·
+
+                <a href="../legal/terms.html">
+                    Terms of Service
+                </a>
+
+            </div>
+
         </div>
 
-        <div class="form-group">
-          <label for="password">Password</label>
-
-          <div class="password-wrapper">
-            <input
-              type="password"
-              id="password"
-              autocomplete="current-password"
-              placeholder="Enter your password"
-              required>
-
-            <button
-              type="button"
-              class="toggle-password"
-              id="togglePassword">
-              SHOW
-            </button>
-          </div>
-        </div>
-
-        <div class="form-options">
-          <a href="#" id="forgotPassword">Forgot password?</a>
-        </div>
-
-        <button
-          type="submit"
-          class="submit-button"
-          id="submitButton">
-          Sign in to your account →
-        </button>
-
-        <div
-          class="status"
-          id="statusMessage"
-          role="status"
-          aria-live="polite">
-        </div>
-
-      </form>
-
-      <div class="divider">OR</div>
-
-      <p class="register-text">
-        New to Lens Circle?
-        <a href="register.html">Create an account</a>
-      </p>
-
-      <div class="security-note">
-        Your account is protected through secure authentication.
-        Never share your password or verification codes.
-        <br><br>
-        <a href="../legal/privacy.html">Privacy Policy</a>
-        &nbsp;·&nbsp;
-        <a href="../legal/terms.html">Terms of Service</a>
-      </div>
-
-    </div>
-  </section>
+    </section>
 
 </main>
 
-<footer class="footer-note">
-  © <span id="year"></span> Lens Circle. All rights reserved.
+<footer class="footer">
+    © <span id="year"></span> LENS CIRCLE
+    · THE ART OF SEEING DIFFERENTLY
 </footer>
 
-<!-- Load Supabase SDK first -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-<!-- Load shared Supabase client -->
 <script src="../assets/js/supabase-client.js"></script>
 
 <script>
 (function () {
-  "use strict";
+    "use strict";
 
-  const loginForm = document.getElementById("loginForm");
-  const emailInput = document.getElementById("email");
-  const passwordInput = document.getElementById("password");
-  const submitButton = document.getElementById("submitButton");
-  const statusMessage = document.getElementById("statusMessage");
-  const togglePassword = document.getElementById("togglePassword");
+    const client = window.LensCircle;
+    const form = document.getElementById("loginForm");
+    const emailInput = document.getElementById("email");
+    const passwordInput = document.getElementById("password");
+    const submitButton = document.getElementById("submitButton");
+    const statusMessage = document.getElementById("statusMessage");
 
-  const client = window.LensCircle;
+    document.getElementById("year").textContent =
+        new Date().getFullYear();
 
-  document.getElementById("year").textContent =
-    new Date().getFullYear();
-
-  function showStatus(message, type) {
-    statusMessage.textContent = message;
-    statusMessage.className = "status " + type;
-  }
-
-  function clearStatus() {
-    statusMessage.textContent = "";
-    statusMessage.className = "status";
-  }
-
-  function setLoading(loading) {
-    submitButton.disabled = loading;
-    submitButton.textContent = loading
-      ? "Signing in..."
-      : "Sign in to your account →";
-  }
-
-  if (!client || !client.configured || !client.db) {
-    showStatus(
-      "The shared Supabase client could not load. Check the SDK and supabase-client.js paths.",
-      "error"
-    );
-    submitButton.disabled = true;
-    return;
-  }
-
-  const db = client.db;
-
-  togglePassword.addEventListener("click", function () {
-    const show = passwordInput.type === "password";
-
-    passwordInput.type = show ? "text" : "password";
-    togglePassword.textContent = show ? "HIDE" : "SHOW";
-  });
-
-  async function verifyMemberRole() {
-    const { data, error } = await db.rpc("get_my_role");
-
-    if (error) {
-      throw new Error(
-        "Your account role could not be verified. Please contact Lens Circle support."
-      );
+    function showStatus(message, type) {
+        statusMessage.textContent = message;
+        statusMessage.className = "status show " + type;
     }
 
-    if (data !== "member") {
-      await db.auth.signOut();
-
-      throw new Error(
-        "This is not a Member account. Please use the correct staff portal."
-      );
+    function clearStatus() {
+        statusMessage.textContent = "";
+        statusMessage.className = "status";
     }
 
-    return true;
-  }
-
-  async function checkExistingSession() {
-    try {
-      const { data, error } = await db.auth.getSession();
-
-      if (error) throw error;
-
-      if (!data.session) return;
-
-      await verifyMemberRole();
-
-      window.location.replace("dashboard.html");
-
-    } catch (error) {
-      if (error.message) {
-        showStatus(error.message, "error");
-      }
-    }
-  }
-
-  loginForm.addEventListener("submit", async function (event) {
-    event.preventDefault();
-    clearStatus();
-
-    const email = emailInput.value.trim();
-    const password = passwordInput.value;
-
-    if (!email || !password) {
-      showStatus(
-        "Please enter your email address and password.",
-        "error"
-      );
-      return;
+    function setLoading(loading) {
+        submitButton.disabled = loading;
+        submitButton.textContent = loading
+            ? "PLEASE WAIT..."
+            : "SIGN IN →";
     }
 
-    setLoading(true);
-
-    try {
-      const { data, error } = await db.auth.signInWithPassword({
-        email: email,
-        password: password
-      });
-
-      if (error) throw error;
-
-      if (!data.session) {
-        throw new Error("A login session could not be created.");
-      }
-
-      await verifyMemberRole();
-
-      showStatus(
-        "Sign-in successful. Opening your dashboard...",
-        "success"
-      );
-
-      window.location.replace("dashboard.html");
-
-    } catch (error) {
-      let message = error.message || "Unable to sign in.";
-
-      if (
-        message.toLowerCase().includes("invalid login credentials")
-      ) {
-        message = "Incorrect email or password. Please try again.";
-      }
-
-      showStatus(message, "error");
-      setLoading(false);
-    }
-  });
-
-  document.getElementById("forgotPassword")
-    .addEventListener("click", async function (event) {
-      event.preventDefault();
-      clearStatus();
-
-      const email = emailInput.value.trim();
-
-      if (!email) {
+    if (!client || !client.configured || !client.db) {
         showStatus(
-          "Enter your registered email address first.",
-          "error"
+            "Authentication service unavailable. Please refresh the page.",
+            "error"
         );
-        emailInput.focus();
+
+        submitButton.disabled = true;
         return;
-      }
+    }
 
-      try {
-        const redirectUrl = new URL(
-          "reset-password.html",
-          window.location.href
-        ).href;
+    const db = client.db;
 
-        const { error } = await db.auth.resetPasswordForEmail(
-          email,
-          { redirectTo: redirectUrl }
-        );
+    document.getElementById("togglePassword")
+        .addEventListener("click", function () {
 
-        if (error) throw error;
+            const show = passwordInput.type === "password";
 
-        showStatus(
-          "If an account exists for this address, password recovery instructions will be sent.",
-          "success"
-        );
+            passwordInput.type = show ? "text" : "password";
+            this.textContent = show ? "HIDE" : "SHOW";
 
-      } catch (error) {
-        showStatus(
-          error.message || "Unable to start password recovery.",
-          "error"
-        );
-      }
+        });
+
+    async function verifyMemberRole() {
+
+        const { data, error } = await db.rpc("get_my_role");
+
+        if (error) {
+            throw new Error(
+                "Unable to verify your membership role. Contact Lens Circle support."
+            );
+        }
+
+        if (String(data).toLowerCase() !== "member") {
+
+            await db.auth.signOut();
+
+            throw new Error(
+                "This login is for Member accounts. Please use your designated staff portal."
+            );
+        }
+
+        return true;
+    }
+
+    async function checkExistingSession() {
+
+        try {
+
+            const { data, error } = await db.auth.getSession();
+
+            if (error) throw error;
+
+            if (!data.session) return;
+
+            await verifyMemberRole();
+
+            window.location.replace("dashboard.html");
+
+        } catch (error) {
+
+            showStatus(error.message, "error");
+
+        }
+
+    }
+
+    form.addEventListener("submit", async function (event) {
+
+        event.preventDefault();
+        clearStatus();
+
+        const email = emailInput.value.trim().toLowerCase();
+        const password = passwordInput.value;
+
+        if (!email || !password) {
+
+            showStatus(
+                "Please enter your email and password.",
+                "error"
+            );
+
+            return;
+        }
+
+        setLoading(true);
+
+        try {
+
+            const { data, error } =
+                await db.auth.signInWithPassword({
+                    email,
+                    password
+                });
+
+            if (error) throw error;
+
+            if (!data.session) {
+                throw new Error("Login session could not be created.");
+            }
+
+            await verifyMemberRole();
+
+            showStatus(
+                "Welcome back. Opening your dashboard...",
+                "success"
+            );
+
+            window.location.replace("dashboard.html");
+
+        } catch (error) {
+
+            let message = error.message ||
+                "Unable to sign in.";
+
+            if (
+                message.toLowerCase().includes(
+                    "invalid login credentials"
+                )
+            ) {
+                message = "Incorrect email or password.";
+            }
+
+            showStatus(message, "error");
+
+            setLoading(false);
+        }
+
     });
 
-  checkExistingSession();
+    document.getElementById("forgotPassword")
+        .addEventListener("click", async function (event) {
+
+            event.preventDefault();
+            clearStatus();
+
+            const email = emailInput.value.trim().toLowerCase();
+
+            if (!email) {
+
+                showStatus(
+                    "Enter your registered email address first.",
+                    "error"
+                );
+
+                emailInput.focus();
+                return;
+            }
+
+            try {
+
+                const redirectUrl = new URL(
+                    "reset-password.html",
+                    window.location.href
+                ).href;
+
+                const { error } =
+                    await db.auth.resetPasswordForEmail(
+                        email,
+                        {
+                            redirectTo: redirectUrl
+                        }
+                    );
+
+                if (error) throw error;
+
+                showStatus(
+                    "If an account exists, password recovery instructions will be sent to your email.",
+                    "success"
+                );
+
+            } catch (error) {
+
+                showStatus(
+                    error.message || "Password recovery failed.",
+                    "error"
+                );
+
+            }
+
+        });
+
+    checkExistingSession();
 
 })();
 </script>

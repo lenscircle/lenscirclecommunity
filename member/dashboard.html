@@ -1,940 +1,1732 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f7f6f2">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
 
-  <title>Member Dashboard | Lens Circle</title>
-  <meta name="description" content="Your personal Lens Circle member space.">
+<title>Member Dashboard | Lens Circle</title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="description" content="Your private Lens Circle membership space.">
 
-  <style>
-    :root {
-      --paper: #f7f6f2;
-      --white: #fff;
-      --ink: #252722;
-      --muted: #777970;
-      --line: #e7e4dc;
-      --accent: #a85e42;
-      --accent-light: #f3e8e1;
-      --soft: #eeeae2;
-      --serif: "Playfair Display", Georgia, serif;
-      --sans: "DM Sans", Arial, sans-serif;
-    }
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    body {
-      min-height: 100vh;
-      background: var(--paper);
-      color: var(--ink);
-      font-family: var(--sans);
-    }
+<style>
 
-    a {
-      text-decoration: none;
-      color: inherit;
-    }
+:root {
+    --black: #090909;
+    --surface: #111110;
+    --surface2: #181816;
+    --surface3: #20201d;
 
-    button {
-      font: inherit;
-    }
+    --ivory: #eeeae0;
+    --muted: #929087;
+    --gold: #bca47a;
+    --gold-light: #d5c19b;
 
-    .topbar {
-      height: 72px;
-      background: var(--white);
-      border-bottom: 1px solid var(--line);
-      padding: 0 4%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      position: sticky;
-      top: 0;
-      z-index: 20;
-    }
+    --border: rgba(255,255,255,.09);
 
-    .brand {
-      font-family: var(--serif);
-      font-size: 25px;
-      font-weight: 700;
-    }
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'DM Sans', Arial, sans-serif;
+}
 
-    .brand span {
-      color: var(--accent);
-    }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-    .top-actions {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-    }
+body {
+    background: var(--black);
+    color: var(--ivory);
+    font-family: var(--sans);
+    min-height: 100vh;
+}
 
-    .website-link {
-      font-size: 11px;
-      color: var(--muted);
-    }
+a {
+    color: inherit;
+    text-decoration: none;
+}
 
-    .website-link:hover {
-      color: var(--accent);
-    }
+button {
+    font: inherit;
+}
 
-    .avatar {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: var(--accent-light);
-      color: var(--accent);
-      display: grid;
-      place-items: center;
-      font-family: var(--serif);
-      font-size: 17px;
-      font-weight: 700;
-    }
+/* =========================
+   LOADING
+========================= */
 
-    .layout {
-      display: grid;
-      grid-template-columns: 245px minmax(0, 1fr);
-      min-height: calc(100vh - 72px);
-    }
+.loading-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: var(--black);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 18px;
+}
 
-    .sidebar {
-      background: var(--white);
-      border-right: 1px solid var(--line);
-      padding: 32px 20px;
-    }
+.loading-screen.hidden {
+    display: none;
+}
 
-    .sidebar-label {
-      color: #a09f96;
-      font-size: 9px;
-      letter-spacing: 1.8px;
-      font-weight: 700;
-      margin: 20px 12px 12px;
-      text-transform: uppercase;
-    }
+.loader-logo {
+    font-family: var(--serif);
+    font-size: 35px;
+    letter-spacing: 2px;
+}
 
-    .nav-link {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 12px;
-      margin: 3px 0;
-      color: #62645c;
-      font-size: 11px;
-      transition: .2s;
-    }
+.loader-logo span {
+    color: var(--gold);
+}
 
-    .nav-link:hover,
-    .nav-link.active {
-      background: var(--accent-light);
-      color: var(--accent);
-    }
+.loading-text {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
 
-    .nav-icon {
-      width: 19px;
-      text-align: center;
-      font-size: 15px;
-    }
+/* =========================
+   HEADER
+========================= */
 
-    .sidebar-bottom {
-      margin-top: 45px;
-      border-top: 1px solid var(--line);
-      padding-top: 18px;
-    }
+.topbar {
+    height: 76px;
+    padding: 0 4%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
 
-    .logout-button {
-      border: 0;
-      background: transparent;
-      color: #8c5543;
-      width: 100%;
-      text-align: left;
-      padding: 12px;
-      cursor: pointer;
-      font-size: 11px;
-    }
+.brand {
+    font-family: var(--serif);
+    font-size: 29px;
+    letter-spacing: 1px;
+}
 
-    .logout-button:hover {
-      background: var(--accent-light);
-    }
+.brand span {
+    color: var(--gold);
+}
 
-    .content {
-      width: 100%;
-      max-width: 1500px;
-      margin: 0 auto;
-      padding: 42px 5%;
-    }
+.top-actions {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
 
-    .welcome {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 20px;
-      margin-bottom: 35px;
-    }
+.website-link {
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 1px;
+}
 
-    .eyebrow {
-      color: var(--accent);
-      font-size: 9px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      font-weight: 700;
-      margin-bottom: 12px;
-    }
+.website-link:hover {
+    color: var(--gold);
+}
 
-    .welcome h1 {
-      font-family: var(--serif);
-      font-weight: 500;
-      font-size: clamp(32px, 4vw, 45px);
-      line-height: 1.15;
-    }
+.avatar {
+    width: 39px;
+    height: 39px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: var(--gold);
+    font-family: var(--serif);
+    font-size: 20px;
+}
 
-    .welcome p {
-      color: var(--muted);
-      font-size: 11px;
-      margin-top: 10px;
-    }
+.mobile-menu {
+    display: none;
+    background: none;
+    border: 0;
+    color: var(--ivory);
+    font-size: 23px;
+    cursor: pointer;
+}
 
-    .date-display {
-      font-size: 10px;
-      color: var(--muted);
-      white-space: nowrap;
-    }
+/* =========================
+   LAYOUT
+========================= */
 
-    .feature-banner {
-      min-height: 235px;
-      padding: 38px;
-      color: white;
-      background:
-        linear-gradient(90deg, rgba(24,25,21,.88), rgba(24,25,21,.22)),
-        url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1500&q=85")
-        center 48%/cover;
-      display: flex;
-      align-items: center;
-      margin-bottom: 30px;
-    }
+.layout {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    min-height: calc(100vh - 76px);
+}
 
-    .banner-content {
-      max-width: 430px;
-    }
+.layout[hidden] {
+    display: none;
+}
 
-    .banner-content .eyebrow {
-      color: #e2a88c;
-    }
+/* =========================
+   SIDEBAR
+========================= */
 
-    .banner-content h2 {
-      font-family: var(--serif);
-      font-weight: 500;
-      font-size: 35px;
-      line-height: 1.15;
-      margin-bottom: 12px;
-    }
+.sidebar {
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    padding: 32px 19px;
+    display: flex;
+    flex-direction: column;
+}
 
-    .banner-content p {
-      color: #e2e2dc;
-      font-size: 11px;
-      line-height: 1.8;
-      margin-bottom: 20px;
-    }
+.sidebar-label {
+    color: #77756d;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin: 24px 12px 12px;
+}
 
-    .light-button {
-      display: inline-block;
-      padding: 12px 17px;
-      background: white;
-      color: var(--ink);
-      font-size: 10px;
-      font-weight: 700;
-    }
+.sidebar-label:first-child {
+    margin-top: 0;
+}
 
-    .light-button:hover {
-      background: var(--accent-light);
-    }
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 12px;
+    margin: 3px 0;
+    color: #aaa79e;
+    font-size: 11px;
+    transition: .25s;
+    border-left: 2px solid transparent;
+}
 
-    .section-heading {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin: 36px 0 17px;
-    }
+.nav-link:hover,
+.nav-link.active {
+    background: rgba(188,164,122,.08);
+    color: var(--gold);
+    border-left-color: var(--gold);
+}
 
-    .section-heading h2 {
-      font-family: var(--serif);
-      font-size: 25px;
-      font-weight: 500;
-    }
+.nav-icon {
+    width: 20px;
+    font-size: 16px;
+    text-align: center;
+}
 
-    .section-heading a {
-      font-size: 10px;
-      color: var(--accent);
-    }
+.sidebar-bottom {
+    margin-top: auto;
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+}
+
+.logout-button {
+    width: 100%;
+    padding: 13px 12px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: #c68c80;
+    text-align: left;
+    cursor: pointer;
+    font-size: 11px;
+    transition: .2s;
+}
+
+.logout-button:hover {
+    background: rgba(198,140,128,.08);
+}
+
+.logout-button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+/* =========================
+   MAIN CONTENT
+========================= */
+
+.content {
+    width: 100%;
+    max-width: 1600px;
+    margin: auto;
+    padding: 45px 5%;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+}
+
+.welcome {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+    margin-bottom: 36px;
+}
+
+.welcome h1 {
+    font-family: var(--serif);
+    font-size: clamp(36px, 4vw, 53px);
+    font-weight: 400;
+    line-height: 1;
+}
+
+.welcome h1 span {
+    color: var(--gold);
+}
+
+.welcome p {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 13px;
+    line-height: 1.7;
+}
+
+.date-display {
+    color: var(--muted);
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+/* =========================
+   FEATURE BANNER
+========================= */
+
+.feature-banner {
+    position: relative;
+    min-height: 290px;
+    display: flex;
+    align-items: center;
+    padding: 45px;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(0,0,0,.94),
+            rgba(0,0,0,.43)
+        ),
+        url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1800&q=90")
+        center/cover;
+
+    margin-bottom: 38px;
+    border: 1px solid var(--border);
+}
+
+.banner-content {
+    max-width: 490px;
+}
+
+.banner-content h2 {
+    font-family: var(--serif);
+    font-size: clamp(34px, 4vw, 48px);
+    font-weight: 400;
+    line-height: 1.1;
+    margin-bottom: 15px;
+}
+
+.banner-content p {
+    font-size: 11px;
+    line-height: 1.9;
+    color: #c5c1b7;
+    margin-bottom: 25px;
+}
+
+.gold-button {
+    display: inline-block;
+    padding: 14px 20px;
+    background: var(--gold);
+    color: #111;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    transition: .25s;
+}
+
+.gold-button:hover {
+    background: var(--ivory);
+}
+
+/* =========================
+   MEMBERSHIP CARDS
+========================= */
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 40px 0 18px;
+}
+
+.section-heading h2 {
+    font-family: var(--serif);
+    font-size: 29px;
+    font-weight: 400;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 23px;
+    min-height: 130px;
+    transition: .25s;
+}
+
+.stat-card:hover {
+    border-color: rgba(188,164,122,.5);
+    transform: translateY(-3px);
+}
+
+.stat-label {
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 17px;
+}
+
+.stat-value {
+    color: var(--gold);
+    font-family: var(--serif);
+    font-size: 30px;
+}
+
+.stat-description {
+    font-size: 9px;
+    color: var(--muted);
+    margin-top: 7px;
+}
+
+/* =========================
+   QUICK ACCESS
+========================= */
+
+.quick-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.quick-card {
+    display: block;
+    min-height: 180px;
+    padding: 23px 19px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    transition: .25s;
+}
+
+.quick-card:hover {
+    border-color: var(--gold);
+    background: var(--surface2);
+    transform: translateY(-4px);
+}
+
+.quick-icon {
+    font-size: 25px;
+    margin-bottom: 22px;
+    color: var(--gold);
+}
+
+.quick-card h3 {
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+.quick-card p {
+    font-size: 10px;
+    line-height: 1.7;
+    color: var(--muted);
+}
+
+/* =========================
+   LOWER GRID
+========================= */
+
+.lower-grid {
+    display: grid;
+    grid-template-columns: 1.3fr .7fr;
+    gap: 18px;
+    margin-top: 30px;
+}
+
+.panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 26px;
+}
+
+.panel h3 {
+    font-family: var(--serif);
+    font-size: 25px;
+    font-weight: 400;
+    margin-bottom: 20px;
+}
+
+.activity-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 18px 0;
+    border-top: 1px solid var(--border);
+}
+
+.activity-item strong {
+    display: block;
+    font-size: 11px;
+    margin-bottom: 7px;
+}
+
+.activity-item p {
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+.activity-item a {
+    color: var(--gold);
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+/* =========================
+   PROFILE CARD
+========================= */
+
+.profile-box {
+    padding: 22px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+}
+
+.profile-initial {
+    width: 57px;
+    height: 57px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-family: var(--serif);
+    font-size: 27px;
+    margin-bottom: 18px;
+}
+
+.profile-box h4 {
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.profile-box p {
+    color: var(--muted);
+    font-size: 10px;
+    overflow-wrap: anywhere;
+    line-height: 1.7;
+}
+
+.profile-details {
+    border-top: 1px solid var(--border);
+    margin-top: 20px;
+    padding-top: 16px;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 0;
+    font-size: 10px;
+}
+
+.detail-row span:first-child {
+    color: var(--muted);
+}
+
+.detail-row span:last-child {
+    color: var(--gold);
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.profile-action {
+    display: inline-block;
+    margin-top: 22px;
+    color: var(--gold);
+    font-size: 10px;
+}
+
+/* =========================
+   NOTICE
+========================= */
+
+.notice {
+    padding: 18px 20px;
+    margin-top: 28px;
+    background: rgba(188,164,122,.07);
+    border: 1px solid rgba(188,164,122,.2);
+    color: #c9b994;
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.page-footer {
+    padding-top: 23px;
+    margin-top: 45px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+/* =========================
+   ERROR SCREEN
+========================= */
+
+.error-message {
+    display: none;
+    max-width: 550px;
+    margin: 100px auto;
+    text-align: center;
+    padding: 40px 25px;
+}
+
+.error-message.visible {
+    display: block;
+}
+
+.error-message h2 {
+    font-family: var(--serif);
+    font-size: 39px;
+    font-weight: 400;
+    margin-bottom: 15px;
+}
+
+.error-message p {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.9;
+    margin-bottom: 25px;
+}
+
+.error-message a {
+    color: var(--gold);
+    font-size: 11px;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:1100px) {
 
     .quick-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 15px;
+        grid-template-columns: repeat(2, 1fr);
     }
 
-    .quick-card {
-      background: var(--white);
-      border: 1px solid var(--line);
-      padding: 22px 18px;
-      min-height: 150px;
-      transition: .2s;
-    }
+}
 
-    .quick-card:hover {
-      border-color: #c99b87;
-      transform: translateY(-2px);
-    }
+@media(max-width:850px) {
 
-    .quick-icon {
-      font-size: 22px;
-      margin-bottom: 18px;
-    }
-
-    .quick-card h3 {
-      font-size: 12px;
-      margin-bottom: 7px;
-    }
-
-    .quick-card p {
-      font-size: 10px;
-      color: var(--muted);
-      line-height: 1.6;
-    }
-
-    .lower-grid {
-      display: grid;
-      grid-template-columns: 1.3fr .7fr;
-      gap: 20px;
-      margin-top: 30px;
-    }
-
-    .panel {
-      background: var(--white);
-      border: 1px solid var(--line);
-      padding: 25px;
-    }
-
-    .panel h3 {
-      font-family: var(--serif);
-      font-size: 21px;
-      font-weight: 500;
-      margin-bottom: 18px;
-    }
-
-    .activity-item {
-      display: flex;
-      justify-content: space-between;
-      gap: 15px;
-      padding: 15px 0;
-      border-top: 1px solid var(--line);
-    }
-
-    .activity-item strong {
-      display: block;
-      font-size: 11px;
-      margin-bottom: 5px;
-    }
-
-    .activity-item p {
-      font-size: 10px;
-      color: var(--muted);
-      line-height: 1.6;
-    }
-
-    .activity-item a {
-      color: var(--accent);
-      font-size: 10px;
-      white-space: nowrap;
-    }
-
-    .profile-box {
-      background: var(--soft);
-      padding: 20px;
-    }
-
-    .profile-initial {
-      width: 48px;
-      height: 48px;
-      display: grid;
-      place-items: center;
-      border-radius: 50%;
-      background: var(--accent);
-      color: white;
-      font-family: var(--serif);
-      font-size: 22px;
-      margin-bottom: 15px;
-    }
-
-    .profile-box h4 {
-      font-size: 13px;
-      margin-bottom: 5px;
-      overflow-wrap: anywhere;
-    }
-
-    .profile-box p {
-      color: var(--muted);
-      font-size: 10px;
-      overflow-wrap: anywhere;
-    }
-
-    .profile-action {
-      display: inline-block;
-      margin-top: 18px;
-      font-size: 10px;
-      font-weight: 700;
-      color: var(--accent);
-    }
-
-    .notice {
-      margin-top: 25px;
-      padding: 16px 18px;
-      border: 1px solid #e7dcc8;
-      background: #fbf6ec;
-      color: #705d40;
-      font-size: 10px;
-      line-height: 1.8;
+    .layout {
+        grid-template-columns: 1fr;
     }
 
     .mobile-menu {
-      display: none;
-      border: 0;
-      background: transparent;
-      font-size: 22px;
-      cursor: pointer;
+        display: block;
+    }
+
+    .sidebar {
+        display: none;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        right: 0;
+        z-index: 90;
+        border-bottom: 1px solid var(--border);
+        box-shadow: 0 15px 30px rgba(0,0,0,.5);
+    }
+
+    .sidebar.open {
+        display: flex;
+    }
+
+    .lower-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .content {
+        padding: 35px 4%;
+    }
+
+}
+
+@media(max-width:600px) {
+
+    .topbar {
+        padding: 0 18px;
+    }
+
+    .website-link {
+        display: none;
+    }
+
+    .welcome {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .feature-banner {
+        padding: 27px;
+        min-height: 260px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .quick-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .quick-card {
+        min-height: 155px;
+        padding: 17px 13px;
+    }
+
+    .panel {
+        padding: 19px;
     }
 
     .page-footer {
-      margin-top: 45px;
-      padding-top: 20px;
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-      font-size: 10px;
-      display: flex;
-      justify-content: space-between;
-      gap: 15px;
-    }
-
-    .loading-screen {
-      position: fixed;
-      inset: 0;
-      background: var(--paper);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 100;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .loading-screen.hidden {
-      display: none;
-    }
-
-    .error-message {
-      max-width: 500px;
-      padding: 30px;
-      margin: 60px auto;
-      text-align: center;
-      background: white;
-      border: 1px solid var(--line);
-    }
-
-    .error-message h2 {
-      font-family: var(--serif);
-      margin-bottom: 12px;
-      font-size: 28px;
-      font-weight: 500;
-    }
-
-    .error-message p {
-      color: var(--muted);
-      font-size: 12px;
-      line-height: 1.8;
-      margin-bottom: 20px;
-    }
-
-    .error-message a {
-      color: var(--accent);
-      font-size: 11px;
-      font-weight: 700;
-    }
-
-    @media(max-width: 1100px) {
-      .quick-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media(max-width: 800px) {
-      .layout {
-        grid-template-columns: 1fr;
-      }
-
-      .mobile-menu {
-        display: block;
-      }
-
-      .sidebar {
-        display: none;
-        position: absolute;
-        top: 72px;
-        left: 0;
-        right: 0;
-        z-index: 15;
-        border-bottom: 1px solid var(--line);
-        box-shadow: 0 10px 20px rgba(0,0,0,.05);
-      }
-
-      .sidebar.open {
-        display: block;
-      }
-
-      .content {
-        padding: 32px 5%;
-      }
-
-      .lower-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media(max-width: 520px) {
-      .topbar {
-        padding: 0 18px;
-      }
-
-      .website-link {
-        display: none;
-      }
-
-      .welcome {
-        align-items: flex-start;
         flex-direction: column;
-      }
-
-      .feature-banner {
-        padding: 27px 22px;
-        min-height: 250px;
-      }
-
-      .banner-content h2 {
-        font-size: 29px;
-      }
-
-      .quick-grid {
-        gap: 10px;
-      }
-
-      .quick-card {
-        padding: 17px 13px;
-        min-height: 140px;
-      }
-
-      .panel {
-        padding: 19px;
-      }
-
-      .page-footer {
-        flex-direction: column;
-      }
     }
-  </style>
+
+}
+
+@media(max-width:360px) {
+
+    .quick-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+</style>
 </head>
 
 <body>
 
-  <div class="loading-screen" id="loadingScreen">
-    Preparing your member space...
-  </div>
+<!-- LOADING -->
 
-  <header class="topbar">
-    <div style="display:flex;align-items:center;gap:15px;">
-      <button class="mobile-menu" id="mobileMenu" aria-label="Toggle navigation">
-        ☰
-      </button>
+<div class="loading-screen" id="loadingScreen">
 
-      <a href="../index.html" class="brand">
-        Lens <span>Circle</span>
-      </a>
+    <div class="loader-logo">
+        LENS <span>CIRCLE</span>
+    </div>
+
+    <div class="loading-text">
+        Preparing your member space
+    </div>
+
+</div>
+
+<!-- HEADER -->
+
+<header class="topbar">
+
+    <div style="display:flex;align-items:center;gap:17px;">
+
+        <button
+            class="mobile-menu"
+            id="mobileMenu"
+            aria-label="Open navigation"
+            aria-expanded="false"
+        >
+            ☰
+        </button>
+
+        <a href="../index.html" class="brand">
+            LENS <span>CIRCLE</span>
+        </a>
+
     </div>
 
     <div class="top-actions">
-      <a href="../index.html" class="website-link">
-        Visit public website ↗
-      </a>
 
-      <div class="avatar" id="topAvatar">M</div>
+        <a href="../index.html" class="website-link">
+            VISIT PUBLIC WEBSITE ↗
+        </a>
+
+        <div class="avatar" id="topAvatar">
+            M
+        </div>
+
     </div>
-  </header>
 
-  <div class="layout" id="dashboardLayout" hidden>
+</header>
+
+<!-- DASHBOARD -->
+
+<div class="layout" id="dashboardLayout" hidden>
+
+    <!-- SIDEBAR -->
 
     <aside class="sidebar" id="sidebar">
 
-      <div class="sidebar-label">Member space</div>
+        <div class="sidebar-label">
+            Member Space
+        </div>
 
-      <a href="dashboard.html" class="nav-link active">
-        <span class="nav-icon">⌂</span>
-        Dashboard
-      </a>
+        <a href="dashboard.html" class="nav-link active">
+            <span class="nav-icon">⌂</span>
+            Dashboard
+        </a>
 
-      <a href="profile.html" class="nav-link">
-        <span class="nav-icon">◎</span>
-        My profile
-      </a>
+        <a href="profile.html" class="nav-link">
+            <span class="nav-icon">◎</span>
+            My Profile
+        </a>
 
-      <div class="sidebar-label">Photography</div>
+        <div class="sidebar-label">
+            Photography
+        </div>
 
-      <a href="submissions.html" class="nav-link">
-        <span class="nav-icon">▧</span>
-        My submissions
-      </a>
+        <a href="submissions.html" class="nav-link">
+            <span class="nav-icon">▧</span>
+            My Submissions
+        </a>
 
-      <a href="competitions.html" class="nav-link">
-        <span class="nav-icon">✧</span>
-        Competitions
-      </a>
+        <a href="competitions.html" class="nav-link">
+            <span class="nav-icon">✧</span>
+            Competitions
+        </a>
 
-      <a href="bookmarks.html" class="nav-link">
-        <span class="nav-icon">♡</span>
-        Saved photographs
-      </a>
+        <a href="bookmarks.html" class="nav-link">
+            <span class="nav-icon">♡</span>
+            Saved Photographs
+        </a>
 
-      <div class="sidebar-label">Community</div>
+        <div class="sidebar-label">
+            Community
+        </div>
 
-      <a href="../photo-of-the-day.html" class="nav-link">
-        <span class="nav-icon">◉</span>
-        Photo of the Day
-      </a>
+        <a href="../photo-of-the-day.html" class="nav-link">
+            <span class="nav-icon">◉</span>
+            Photo of the Day
+        </a>
 
-      <a href="../activities.html" class="nav-link">
-        <span class="nav-icon">✦</span>
-        Activities
-      </a>
+        <a href="../activities.html" class="nav-link">
+            <span class="nav-icon">✦</span>
+            Activities
+        </a>
 
-      <a href="../discover.html" class="nav-link">
-        <span class="nav-icon">⌕</span>
-        Discover
-      </a>
+        <a href="../discover.html" class="nav-link">
+            <span class="nav-icon">⌕</span>
+            Discover
+        </a>
 
-      <div class="sidebar-label">Account</div>
+        <a href="../exhibitions.html" class="nav-link">
+            <span class="nav-icon">▤</span>
+            Exhibitions
+        </a>
 
-      <a href="settings.html" class="nav-link">
-        <span class="nav-icon">⚙</span>
-        Settings
-      </a>
+        <div class="sidebar-label">
+            Account
+        </div>
 
-      <div class="sidebar-bottom">
-        <button class="logout-button" id="logoutButton">
-          ↪ &nbsp; Sign out
-        </button>
-      </div>
+        <a href="settings.html" class="nav-link">
+            <span class="nav-icon">⚙</span>
+            Settings
+        </a>
+
+        <div class="sidebar-bottom">
+
+            <button
+                class="logout-button"
+                id="logoutButton"
+            >
+                ↪ &nbsp; Sign Out
+            </button>
+
+        </div>
 
     </aside>
 
+    <!-- MAIN -->
+
     <main class="content">
 
-      <section class="welcome">
-        <div>
-          <div class="eyebrow">Your creative space</div>
-          <h1>Welcome back, <span id="memberName">Member</span>.</h1>
-          <p>Your photography journey continues here.</p>
-        </div>
+        <!-- WELCOME -->
 
-        <div class="date-display" id="currentDate"></div>
-      </section>
+        <section class="welcome">
 
-      <section class="feature-banner">
-        <div class="banner-content">
-          <div class="eyebrow">A world of perspectives</div>
-
-          <h2>Every photograph has a story.</h2>
-
-          <p>
-            Explore creative activities, discover photographs
-            from around the world and take part in the Lens Circle
-            community.
-          </p>
-
-          <a href="../discover.html" class="light-button">
-            Explore the community →
-          </a>
-        </div>
-      </section>
-
-      <section>
-        <div class="section-heading">
-          <h2>Your shortcuts</h2>
-        </div>
-
-        <div class="quick-grid">
-
-          <a href="submissions.html" class="quick-card">
-            <div class="quick-icon">📷</div>
-            <h3>My submissions</h3>
-            <p>View and manage your photography entries.</p>
-          </a>
-
-          <a href="competitions.html" class="quick-card">
-            <div class="quick-icon">🏆</div>
-            <h3>Competitions</h3>
-            <p>Explore photography competitions and opportunities.</p>
-          </a>
-
-          <a href="../photo-of-the-day.html" class="quick-card">
-            <div class="quick-icon">🌅</div>
-            <h3>Photo of the Day</h3>
-            <p>Participate in our daily photography activity.</p>
-          </a>
-
-          <a href="profile.html" class="quick-card">
-            <div class="quick-icon">👤</div>
-            <h3>My profile</h3>
-            <p>Manage your public creator identity.</p>
-          </a>
-
-        </div>
-      </section>
-
-      <div class="lower-grid">
-
-        <section class="panel">
-          <h3>Explore Lens Circle</h3>
-
-          <div class="activity-item">
             <div>
-              <strong>Photo of the Day</strong>
-              <p>Share a photograph and participate in daily community activities.</p>
-            </div>
-            <a href="../photo-of-the-day.html">Explore →</a>
-          </div>
 
-          <div class="activity-item">
-            <div>
-              <strong>Photography competitions</strong>
-              <p>Discover creative challenges and showcase your perspective.</p>
-            </div>
-            <a href="../competitions.html">Explore →</a>
-          </div>
+                <div class="eyebrow">
+                    Your Private Creative Space
+                </div>
 
-          <div class="activity-item">
-            <div>
-              <strong>Curated exhibitions</strong>
-              <p>Explore photography collections and creative themes.</p>
-            </div>
-            <a href="../exhibitions.html">Explore →</a>
-          </div>
+                <h1>
+                    Welcome back,
+                    <span id="memberName">Member</span>.
+                </h1>
 
-          <div class="activity-item">
-            <div>
-              <strong>Photography stories</strong>
-              <p>Read stories, perspectives and ideas from the photography world.</p>
+                <p>
+                    Your perspective belongs here.
+                    Continue your photography journey with Lens Circle.
+                </p>
+
             </div>
-            <a href="../stories.html">Explore →</a>
-          </div>
+
+            <div class="date-display" id="currentDate"></div>
 
         </section>
 
-        <section class="panel">
-          <h3>Your account</h3>
+        <!-- BANNER -->
 
-          <div class="profile-box">
-            <div class="profile-initial" id="profileInitial">M</div>
+        <section class="feature-banner">
 
-            <h4 id="profileName">Member</h4>
+            <div class="banner-content">
 
-            <p id="profileEmail">Loading account...</p>
+                <div class="eyebrow">
+                    The Art of Seeing Differently
+                </div>
 
-            <a href="profile.html" class="profile-action">
-              Manage profile →
-            </a>
-          </div>
+                <h2>
+                    Every photograph<br>
+                    has a story.
+                </h2>
+
+                <p>
+                    Discover new perspectives, participate in
+                    creative activities and share your visual
+                    interpretation of the world.
+                </p>
+
+                <a href="../discover.html" class="gold-button">
+                    EXPLORE THE CIRCLE →
+                </a>
+
+            </div>
+
         </section>
 
-      </div>
+        <!-- MEMBERSHIP OVERVIEW -->
 
-      <div class="notice">
-        <strong>Member portal preview:</strong>
-        Your authentication is connected separately from your
-        photography activity data. Submission history, bookmarks,
-        competition entries and profile editing will become active
-        as the database and secure policies are implemented.
-      </div>
+        <section>
 
-      <footer class="page-footer">
-        <span>© <span id="year"></span> Lens Circle</span>
-        <span>The world, through your lens.</span>
-      </footer>
+            <div class="section-heading">
+
+                <div>
+                    <h2>Your Membership</h2>
+                    <p>Your Lens Circle account overview.</p>
+                </div>
+
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+
+                    <div class="stat-label">
+                        Account Role
+                    </div>
+
+                    <div class="stat-value" id="memberRole">
+                        Member
+                    </div>
+
+                    <div class="stat-description">
+                        Your community position
+                    </div>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div class="stat-label">
+                        Email Verification
+                    </div>
+
+                    <div class="stat-value" id="emailStatus">
+                        Checking
+                    </div>
+
+                    <div class="stat-description">
+                        Your registered email status
+                    </div>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div class="stat-label">
+                        Member Since
+                    </div>
+
+                    <div class="stat-value" id="memberSince">
+                        —
+                    </div>
+
+                    <div class="stat-description" id="memberSinceDescription">
+                        Account creation date
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- QUICK ACCESS -->
+
+        <section>
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Your Creative Space</h2>
+                    <p>Everything you need, in one place.</p>
+                </div>
+
+            </div>
+
+            <div class="quick-grid">
+
+                <a href="profile.html" class="quick-card">
+
+                    <div class="quick-icon">◎</div>
+
+                    <h3>My Profile</h3>
+
+                    <p>
+                        Manage your photographer identity
+                        and personal information.
+                    </p>
+
+                </a>
+
+                <a href="submissions.html" class="quick-card">
+
+                    <div class="quick-icon">▧</div>
+
+                    <h3>My Submissions</h3>
+
+                    <p>
+                        View your photographs and
+                        participation history.
+                    </p>
+
+                </a>
+
+                <a href="competitions.html" class="quick-card">
+
+                    <div class="quick-icon">✧</div>
+
+                    <h3>Competitions</h3>
+
+                    <p>
+                        Discover photography competitions
+                        and creative challenges.
+                    </p>
+
+                </a>
+
+                <a href="bookmarks.html" class="quick-card">
+
+                    <div class="quick-icon">♡</div>
+
+                    <h3>Saved Photographs</h3>
+
+                    <p>
+                        Keep your favourite photographs
+                        together.
+                    </p>
+
+                </a>
+
+                <a href="../photo-of-the-day.html" class="quick-card">
+
+                    <div class="quick-icon">◉</div>
+
+                    <h3>Photo of the Day</h3>
+
+                    <p>
+                        Participate in the daily Lens Circle
+                        photography activity.
+                    </p>
+
+                </a>
+
+                <a href="../activities.html" class="quick-card">
+
+                    <div class="quick-icon">✦</div>
+
+                    <h3>Community Activities</h3>
+
+                    <p>
+                        Explore ongoing community
+                        activities and events.
+                    </p>
+
+                </a>
+
+                <a href="../exhibitions.html" class="quick-card">
+
+                    <div class="quick-icon">▤</div>
+
+                    <h3>Exhibitions</h3>
+
+                    <p>
+                        Experience curated photography
+                        collections.
+                    </p>
+
+                </a>
+
+                <a href="../stories.html" class="quick-card">
+
+                    <div class="quick-icon">▥</div>
+
+                    <h3>Photography Journal</h3>
+
+                    <p>
+                        Explore stories and perspectives
+                        from the photography world.
+                    </p>
+
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- LOWER SECTION -->
+
+        <div class="lower-grid">
+
+            <section class="panel">
+
+                <h3>Explore Lens Circle</h3>
+
+                <div class="activity-item">
+
+                    <div>
+                        <strong>Photo of the Day</strong>
+
+                        <p>
+                            Share your perspective through
+                            our daily photography activity.
+                        </p>
+                    </div>
+
+                    <a href="../photo-of-the-day.html">
+                        Explore →
+                    </a>
+
+                </div>
+
+                <div class="activity-item">
+
+                    <div>
+                        <strong>Photography Competitions</strong>
+
+                        <p>
+                            Take part in creative competitions
+                            and showcase your work.
+                        </p>
+                    </div>
+
+                    <a href="competitions.html">
+                        Explore →
+                    </a>
+
+                </div>
+
+                <div class="activity-item">
+
+                    <div>
+                        <strong>Curated Exhibitions</strong>
+
+                        <p>
+                            Discover exceptional photographs
+                            and creative collections.
+                        </p>
+                    </div>
+
+                    <a href="../exhibitions.html">
+                        Explore →
+                    </a>
+
+                </div>
+
+                <div class="activity-item">
+
+                    <div>
+                        <strong>Photography Journal</strong>
+
+                        <p>
+                            Read stories, interviews and
+                            photography-related articles.
+                        </p>
+                    </div>
+
+                    <a href="../stories.html">
+                        Explore →
+                    </a>
+
+                </div>
+
+            </section>
+
+            <!-- PROFILE -->
+
+            <section class="panel">
+
+                <h3>Your Account</h3>
+
+                <div class="profile-box">
+
+                    <div class="profile-initial" id="profileInitial">
+                        M
+                    </div>
+
+                    <h4 id="profileName">
+                        Member
+                    </h4>
+
+                    <p id="profileEmail">
+                        Loading account...
+                    </p>
+
+                    <div class="profile-details">
+
+                        <div class="detail-row">
+
+                            <span>Username</span>
+
+                            <span id="profileUsername">
+                                Not provided
+                            </span>
+
+                        </div>
+
+                        <div class="detail-row">
+
+                            <span>Role</span>
+
+                            <span>Member</span>
+
+                        </div>
+
+                        <div class="detail-row">
+
+                            <span>Member ID</span>
+
+                            <span id="profileMemberId">
+                                Pending assignment
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <a href="profile.html" class="profile-action">
+                        MANAGE YOUR PROFILE →
+                    </a>
+
+                </div>
+
+            </section>
+
+        </div>
+
+        <!-- NOTICE -->
+
+        <div class="notice">
+
+            <strong>Welcome to Lens Circle.</strong>
+
+            Your membership gives you access to the
+            community's member area.
+
+            Photography submissions, competition history,
+            achievements and saved photographs will appear
+            here as their database features are implemented.
+
+        </div>
+
+        <!-- FOOTER -->
+
+        <footer class="page-footer">
+
+            <span>
+                © <span id="year"></span> Lens Circle
+            </span>
+
+            <span>
+                THE ART OF SEEING DIFFERENTLY.
+            </span>
+
+        </footer>
 
     </main>
 
-  </div>
+</div>
 
-  <div class="error-message" id="errorMessage" hidden>
-    <h2>Unable to open your member space.</h2>
+<!-- ACCESS ERROR -->
+
+<div class="error-message" id="errorMessage">
+
+    <h2 id="errorHeading">
+        Unable to open your member space.
+    </h2>
+
     <p id="errorText">
-      Please sign in to continue.
+        Please sign in to continue.
     </p>
-    <a href="login.html">Return to member sign in →</a>
-  </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <a href="../index.html">
+        Return to Lens Circle →
+    </a>
 
-  <script>
-    /*
-      SUPABASE CONFIGURATION
+    <br><br>
 
-      Use your Supabase project URL and publishable/anon key.
-      NEVER expose the service_role key in frontend code.
-    */
+    <a href="login.html">
+        Member Login
+    </a>
 
-    const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
-    const SUPABASE_ANON_KEY = "YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY";
+</div>
 
-    const isConfigured =
-      SUPABASE_URL.startsWith("https://") &&
-      !SUPABASE_URL.includes("YOUR_SUPABASE") &&
-      SUPABASE_ANON_KEY.length > 20 &&
-      !SUPABASE_ANON_KEY.includes("YOUR_SUPABASE");
+<!-- SUPABASE -->
 
-    let supabaseClient = null;
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-    if (isConfigured && window.supabase) {
-      supabaseClient = window.supabase.createClient(
-        SUPABASE_URL,
-        SUPABASE_ANON_KEY
-      );
+<script src="../assets/js/supabase-client.js"></script>
+
+<script>
+
+(function () {
+
+    "use strict";
+
+    const app = window.LensCircle;
+
+    const loadingScreen =
+        document.getElementById("loadingScreen");
+
+    const dashboardLayout =
+        document.getElementById("dashboardLayout");
+
+    const errorMessage =
+        document.getElementById("errorMessage");
+
+    const errorHeading =
+        document.getElementById("errorHeading");
+
+    const errorText =
+        document.getElementById("errorText");
+
+    const logoutButton =
+        document.getElementById("logoutButton");
+
+    /* =========================
+       ERROR HANDLING
+    ========================= */
+
+    function showError(message, heading) {
+
+        loadingScreen.classList.add("hidden");
+
+        dashboardLayout.hidden = true;
+
+        errorHeading.textContent =
+            heading || "Unable to open your member space.";
+
+        errorText.textContent = message;
+
+        errorMessage.classList.add("visible");
+
     }
 
-    const loadingScreen = document.getElementById("loadingScreen");
-    const dashboardLayout = document.getElementById("dashboardLayout");
-    const errorMessage = document.getElementById("errorMessage");
-    const errorText = document.getElementById("errorText");
+    /* =========================
+       ROLE VERIFICATION
+    ========================= */
 
-    function showError(message) {
-      loadingScreen.classList.add("hidden");
-      dashboardLayout.hidden = true;
-      errorMessage.hidden = false;
-      errorText.textContent = message;
+    async function checkStaffRole(role) {
+
+        const { data, error } = await app.db.rpc(
+            "has_staff_role",
+            {
+                required_role: role
+            }
+        );
+
+        if (error) {
+            throw new Error(
+                "Unable to verify account permissions: " +
+                error.message
+            );
+        }
+
+        return data === true;
+
     }
 
-    function showDashboard(user) {
-      const metadata = user.user_metadata || {};
+    async function verifyMemberAccess() {
 
-      const fullName =
-        metadata.full_name ||
-        metadata.name ||
-        (user.email ? user.email.split("@")[0] : "Member");
+        const roles = [
+            "admin",
+            "director",
+            "moderator"
+        ];
 
-      const initial = fullName.charAt(0).toUpperCase();
+        const results = await Promise.all(
+            roles.map(role => checkStaffRole(role))
+        );
 
-      document.getElementById("memberName").textContent = fullName;
-      document.getElementById("profileName").textContent = fullName;
-      document.getElementById("profileEmail").textContent =
-        user.email || "Email unavailable";
+        return !results.some(Boolean);
 
-      document.getElementById("profileInitial").textContent = initial;
-      document.getElementById("topAvatar").textContent = initial;
-
-      document.getElementById("currentDate").textContent =
-        new Intl.DateTimeFormat("en-IN", {
-          day: "numeric",
-          month: "long",
-          year: "numeric"
-        }).format(new Date());
-
-      document.getElementById("year").textContent =
-        new Date().getFullYear();
-
-      loadingScreen.classList.add("hidden");
-      errorMessage.hidden = true;
-      dashboardLayout.hidden = false;
     }
+
+    /* =========================
+       FORMAT DATE
+    ========================= */
+
+    function formatDate(dateValue) {
+
+        if (!dateValue) {
+            return "Unavailable";
+        }
+
+        const date = new Date(dateValue);
+
+        if (Number.isNaN(date.getTime())) {
+            return "Unavailable";
+        }
+
+        return new Intl.DateTimeFormat("en-IN", {
+            day: "numeric",
+            month: "short",
+            year: "numeric"
+        }).format(date);
+
+    }
+
+    /* =========================
+       DISPLAY MEMBER DATA
+    ========================= */
+
+    function displayMember(user) {
+
+        const metadata = user.user_metadata || {};
+
+        const fullName =
+            metadata.full_name ||
+            metadata.name ||
+            user.email?.split("@")[0] ||
+            "Member";
+
+        const username =
+            metadata.username ||
+            "Not provided";
+
+        const memberId =
+            metadata.member_id ||
+            metadata.lens_circle_id ||
+            "Pending assignment";
+
+        const initial =
+            fullName.trim().charAt(0).toUpperCase() || "M";
+
+        /* Identity */
+
+        document.getElementById("memberName")
+            .textContent = fullName;
+
+        document.getElementById("profileName")
+            .textContent = fullName;
+
+        document.getElementById("profileEmail")
+            .textContent = user.email || "Email unavailable";
+
+        document.getElementById("profileUsername")
+            .textContent = username === "Not provided"
+                ? username
+                : "@" + username;
+
+        document.getElementById("profileMemberId")
+            .textContent = memberId;
+
+        document.getElementById("profileInitial")
+            .textContent = initial;
+
+        document.getElementById("topAvatar")
+            .textContent = initial;
+
+        /* Membership */
+
+        document.getElementById("memberRole")
+            .textContent = "Member";
+
+        const verified =
+            Boolean(user.email_confirmed_at);
+
+        const emailStatus =
+            document.getElementById("emailStatus");
+
+        emailStatus.textContent =
+            verified ? "Verified" : "Pending";
+
+        emailStatus.style.color =
+            verified ? "#9dc59e" : "#d5c19b";
+
+        /* Account creation */
+
+        const createdDate =
+            formatDate(user.created_at);
+
+        document.getElementById("memberSince")
+            .textContent = createdDate;
+
+        document.getElementById("memberSinceDescription")
+            .textContent = "Lens Circle account created";
+
+        /* Current date */
+
+        document.getElementById("currentDate")
+            .textContent = new Intl.DateTimeFormat(
+                "en-IN",
+                {
+                    weekday: "long",
+                    day: "numeric",
+                    month: "long",
+                    year: "numeric"
+                }
+            ).format(new Date());
+
+        document.getElementById("year")
+            .textContent = new Date().getFullYear();
+
+    }
+
+    /* =========================
+       MOBILE NAVIGATION
+    ========================= */
+
+    const mobileMenu =
+        document.getElementById("mobileMenu");
+
+    const sidebar =
+        document.getElementById("sidebar");
+
+    mobileMenu.addEventListener("click", function () {
+
+        const isOpen =
+            sidebar.classList.toggle("open");
+
+        mobileMenu.setAttribute(
+            "aria-expanded",
+            String(isOpen)
+        );
+
+        mobileMenu.textContent =
+            isOpen ? "×" : "☰";
+
+    });
+
+    document.querySelectorAll(".nav-link").forEach(link => {
+
+        link.addEventListener("click", function () {
+
+            sidebar.classList.remove("open");
+
+            mobileMenu.setAttribute(
+                "aria-expanded",
+                "false"
+            );
+
+            mobileMenu.textContent = "☰";
+
+        });
+
+    });
+
+    /* =========================
+       INITIALIZE DASHBOARD
+    ========================= */
 
     async function initializeDashboard() {
-      if (!supabaseClient) {
-        showError(
-          "Supabase is not configured. Add your project URL and publishable/anon key to this file."
-        );
-        return;
-      }
 
-      try {
-        const { data, error } =
-          await supabaseClient.auth.getSession();
+        if (!app || !app.configured || !app.db) {
 
-        if (error) throw error;
+            showError(
+                "The Lens Circle authentication service could not be initialized. Check the Supabase client configuration.",
+                "Authentication unavailable."
+            );
 
-        if (!data.session) {
-          window.location.replace("login.html");
-          return;
+            return;
+
         }
-
-        showDashboard(data.session.user);
-
-      } catch (error) {
-        showError(
-          error.message || "An authentication error occurred."
-        );
-      }
-    }
-
-    // Sign out securely
-    document.getElementById("logoutButton").addEventListener(
-      "click",
-      async () => {
-        const button = document.getElementById("logoutButton");
-        button.disabled = true;
-        button.textContent = "Signing out...";
 
         try {
-          const { error } = await supabaseClient.auth.signOut();
 
-          if (error) throw error;
+            const session = await app.auth.getSession();
 
-          window.location.replace("login.html");
+            if (!session) {
+
+                window.location.replace("login.html");
+
+                return;
+
+            }
+
+            const user = await app.auth.getCurrentUser();
+
+            if (!user) {
+
+                window.location.replace("login.html");
+
+                return;
+
+            }
+
+            const isMember = await verifyMemberAccess();
+
+            if (!isMember) {
+
+                showError(
+                    "This account has administrative permissions. Please use the appropriate staff portal instead of the member dashboard.",
+                    "Staff account detected."
+                );
+
+                return;
+
+            }
+
+            displayMember(user);
+
+            loadingScreen.classList.add("hidden");
+
+            errorMessage.classList.remove("visible");
+
+            dashboardLayout.hidden = false;
 
         } catch (error) {
-          button.disabled = false;
-          button.textContent = "↪ Sign out";
-          alert(error.message || "Unable to sign out.");
+
+            console.error(
+                "Lens Circle dashboard error:",
+                error
+            );
+
+            showError(
+                error.message ||
+                "An unexpected error occurred while opening your dashboard."
+            );
+
         }
-      }
-    );
 
-    // Mobile navigation
-    document.getElementById("mobileMenu").addEventListener(
-      "click",
-      () => {
-        document.getElementById("sidebar").classList.toggle("open");
-      }
-    );
-
-    // Respond to authentication changes
-    if (isConfigured && window.supabase) {
-      const client = window.supabase.createClient(
-        SUPABASE_URL,
-        SUPABASE_ANON_KEY
-      );
-
-      client.auth.onAuthStateChange((event, session) => {
-        if (event === "SIGNED_OUT" || !session) {
-          window.location.replace("login.html");
-        }
-      });
     }
 
+    /* =========================
+       SIGN OUT
+    ========================= */
+
+    logoutButton.addEventListener(
+        "click",
+        async function () {
+
+            logoutButton.disabled = true;
+
+            logoutButton.textContent = "Signing out...";
+
+            try {
+
+                await app.auth.signOut("login.html");
+
+            } catch (error) {
+
+                console.error("Sign-out error:", error);
+
+                logoutButton.disabled = false;
+
+                logoutButton.textContent = "↪ Sign Out";
+
+                alert(
+                    error.message ||
+                    "Unable to sign out. Please try again."
+                );
+
+            }
+
+        }
+    );
+
+    /* =========================
+       AUTH STATE LISTENER
+    ========================= */
+
+    if (app && app.configured) {
+
+        app.auth.onAuthStateChange(
+            function (event, session) {
+
+                if (event === "SIGNED_OUT") {
+
+                    window.location.replace("login.html");
+
+                }
+
+                if (
+                    event === "TOKEN_REFRESHED" &&
+                    !session
+                ) {
+
+                    window.location.replace("login.html");
+
+                }
+
+            }
+        );
+
+    }
+
+    /* START */
+
     initializeDashboard();
-  </script>
+
+})();
+
+</script>
 
 </body>
 </html>

@@ -1,887 +1,990 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f7f6f2">
 
-  <title>Join Lens Circle | Create Account</title>
-  <meta name="description" content="Create your free Lens Circle account and become part of an international photography community.">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>Join Lens Circle | Membership</title>
 
-  <style>
-    :root {
-      --paper: #f7f6f2;
-      --white: #fff;
-      --ink: #252722;
-      --muted: #777970;
-      --line: #e7e4dc;
-      --accent: #a85e42;
-      --accent-dark: #85472f;
-      --serif: "Playfair Display", Georgia, serif;
-      --sans: "DM Sans", Arial, sans-serif;
-    }
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
 
-    body {
-      min-height: 100vh;
-      background: var(--paper);
-      color: var(--ink);
-      font-family: var(--sans);
-    }
+<style>
+:root {
+    --black: #090909;
+    --surface: #111110;
+    --ivory: #eeeae0;
+    --gold: #bca47a;
+    --muted: #929087;
+    --border: rgba(255,255,255,.12);
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'DM Sans', Arial, sans-serif;
+}
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-    button, input {
-      font: inherit;
-    }
+body {
+    min-height: 100vh;
+    background: var(--black);
+    color: var(--ivory);
+    font-family: var(--sans);
+}
 
-    .navbar {
-      height: 76px;
-      border-bottom: 1px solid var(--line);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 6%;
-    }
+a {
+    color: inherit;
+    text-decoration: none;
+}
 
-    .brand {
-      font-family: var(--serif);
-      font-size: 26px;
-      font-weight: 700;
-      letter-spacing: -.8px;
-    }
+button, input {
+    font: inherit;
+}
 
-    .brand span {
-      color: var(--accent);
-    }
+.navbar {
+    height: 78px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+}
 
-    .back-link {
-      font-size: 12px;
-      color: var(--muted);
-    }
+.brand {
+    font-family: var(--serif);
+    font-size: 30px;
+    letter-spacing: 1px;
+}
 
-    .back-link:hover {
-      color: var(--accent);
-    }
+.brand span {
+    color: var(--gold);
+}
 
+.back-link {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.back-link:hover {
+    color: var(--gold);
+}
+
+.main {
+    min-height: calc(100vh - 130px);
+    display: grid;
+    grid-template-columns: .9fr 1.1fr;
+}
+
+.visual-panel {
+    min-height: 850px;
+    padding: 8%;
+    display: flex;
+    align-items: flex-end;
+    background:
+        linear-gradient(
+            0deg,
+            rgba(0,0,0,.9),
+            rgba(0,0,0,.08)
+        ),
+        url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1600&q=90")
+        center/cover;
+}
+
+.visual-content {
+    max-width: 470px;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 22px;
+}
+
+.visual-content h1 {
+    font-family: var(--serif);
+    font-size: clamp(48px, 6vw, 76px);
+    line-height: 1;
+    font-weight: 400;
+    margin-bottom: 23px;
+}
+
+.visual-content p {
+    font-size: 13px;
+    line-height: 1.9;
+    color: #d0cec5;
+}
+
+.visual-points {
+    margin-top: 30px;
+    display: grid;
+    gap: 15px;
+}
+
+.visual-points span {
+    font-size: 11px;
+    color: #ddd8cb;
+}
+
+.visual-points span::before {
+    content: "✦";
+    color: var(--gold);
+    margin-right: 12px;
+}
+
+.register-panel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 55px 35px;
+}
+
+.register-card {
+    width: 100%;
+    max-width: 470px;
+}
+
+.heading {
+    margin-bottom: 30px;
+}
+
+.heading h2 {
+    font-family: var(--serif);
+    font-size: 53px;
+    font-weight: 400;
+    line-height: 1;
+    margin-bottom: 14px;
+}
+
+.heading p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.form-group {
+    margin-bottom: 19px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    color: #d4d0c5;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid var(--border);
+    outline: none;
+    background: var(--surface);
+    color: var(--ivory);
+    font-size: 12px;
+}
+
+.form-group input:focus {
+    border-color: var(--gold);
+}
+
+.form-group input::placeholder {
+    color: #65645e;
+}
+
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper input {
+    padding-right: 70px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: none;
+    color: var(--gold);
+    font-size: 10px;
+    cursor: pointer;
+}
+
+.helper {
+    margin-top: 8px;
+    font-size: 10px;
+    line-height: 1.6;
+    color: var(--muted);
+}
+
+.checkbox-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    margin: 20px 0 25px;
+}
+
+.checkbox-row input {
+    margin-top: 4px;
+    accent-color: var(--gold);
+}
+
+.checkbox-row label {
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+.checkbox-row a {
+    color: var(--gold);
+    text-decoration: underline;
+}
+
+.submit-button {
+    width: 100%;
+    padding: 17px;
+    background: var(--gold);
+    border: 1px solid var(--gold);
+    color: #111;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.submit-button:hover {
+    background: transparent;
+    color: var(--gold);
+}
+
+.submit-button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.status {
+    display: none;
+    margin-top: 18px;
+    padding: 14px;
+    font-size: 11px;
+    line-height: 1.7;
+    border: 1px solid var(--border);
+}
+
+.status.show {
+    display: block;
+}
+
+.status.error {
+    color: #ffaaa0;
+    border-color: #773d35;
+    background: #241311;
+}
+
+.status.success {
+    color: #b8e3bc;
+    border-color: #315b37;
+    background: #111f13;
+}
+
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 29px 0;
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.divider::before,
+.divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+}
+
+.login-text {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.login-text a {
+    color: var(--gold);
+    margin-left: 5px;
+}
+
+.security-note {
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    font-size: 10px;
+    line-height: 1.8;
+    color: var(--muted);
+}
+
+.footer {
+    padding: 20px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 1px;
+}
+
+@media(max-width:900px) {
     .main {
-      min-height: calc(100vh - 76px);
-      display: grid;
-      grid-template-columns: .9fr 1.1fr;
+        grid-template-columns: 1fr;
     }
 
     .visual-panel {
-      position: relative;
-      min-height: 800px;
-      background:
-        linear-gradient(rgba(22,24,20,.22), rgba(22,24,20,.78)),
-        url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1400&q=85")
-        center/cover;
-      display: flex;
-      align-items: flex-end;
-      padding: 65px;
-      color: white;
-    }
-
-    .visual-content {
-      max-width: 470px;
-    }
-
-    .eyebrow {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 2.5px;
-      text-transform: uppercase;
-      color: #d69a7e;
-      margin-bottom: 18px;
-    }
-
-    .visual-content h1 {
-      font-family: var(--serif);
-      font-size: clamp(43px, 5vw, 65px);
-      font-weight: 500;
-      line-height: 1.1;
-      margin-bottom: 18px;
-    }
-
-    .visual-content p {
-      font-size: 13px;
-      color: #e0e0da;
-      line-height: 1.8;
-    }
-
-    .visual-points {
-      margin-top: 30px;
-      display: grid;
-      gap: 12px;
-      font-size: 12px;
-      color: #e7e7e1;
-    }
-
-    .visual-points span::before {
-      content: "✦";
-      color: #d69a7e;
-      margin-right: 10px;
+        min-height: 350px;
+        padding: 40px;
     }
 
     .register-panel {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 55px 35px;
+        padding: 55px 25px;
+    }
+}
+
+@media(max-width:480px) {
+    .navbar {
+        height: 68px;
+        padding: 0 20px;
     }
 
-    .register-card {
-      width: 100%;
-      max-width: 490px;
+    .brand {
+        font-size: 25px;
     }
 
-    .register-heading {
-      margin-bottom: 29px;
+    .visual-panel {
+        min-height: 290px;
+        padding: 28px;
     }
 
-    .register-heading .eyebrow {
-      color: var(--accent);
+    .visual-content h1 {
+        font-size: 48px;
     }
 
-    .register-heading h2 {
-      font-family: var(--serif);
-      font-weight: 500;
-      font-size: 43px;
-      letter-spacing: -1px;
-      margin-bottom: 10px;
-    }
-
-    .register-heading p {
-      color: var(--muted);
-      font-size: 12px;
-      line-height: 1.7;
+    .heading h2 {
+        font-size: 44px;
     }
 
     .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 15px;
-    }
-
-    .form-group {
-      margin-bottom: 17px;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 11px;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-
-    .form-group input {
-      width: 100%;
-      padding: 14px;
-      border: 1px solid var(--line);
-      background: white;
-      outline: none;
-      font-size: 12px;
-      color: var(--ink);
-    }
-
-    .form-group input:focus {
-      border-color: var(--accent);
-    }
-
-    .form-group input::placeholder {
-      color: #aaa99f;
-    }
-
-    .password-wrapper {
-      position: relative;
-    }
-
-    .password-wrapper input {
-      padding-right: 65px;
-    }
-
-    .toggle-password {
-      position: absolute;
-      right: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      border: 0;
-      background: transparent;
-      color: var(--accent);
-      font-size: 10px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .helper-text {
-      color: var(--muted);
-      font-size: 10px;
-      margin-top: 7px;
-      line-height: 1.6;
-    }
-
-    .checkbox-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      margin: 18px 0 22px;
-    }
-
-    .checkbox-row input {
-      margin-top: 4px;
-      accent-color: var(--accent);
-    }
-
-    .checkbox-row label {
-      font-size: 10px;
-      color: #66685f;
-      line-height: 1.7;
-    }
-
-    .checkbox-row a {
-      color: var(--accent);
-      text-decoration: underline;
-    }
-
-    .submit-button {
-      width: 100%;
-      border: 0;
-      background: var(--ink);
-      color: white;
-      padding: 16px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background .2s;
-    }
-
-    .submit-button:hover {
-      background: var(--accent);
-    }
-
-    .submit-button:disabled {
-      opacity: .65;
-      cursor: not-allowed;
-    }
-
-    .status {
-      display: none;
-      margin-top: 16px;
-      padding: 12px 14px;
-      font-size: 11px;
-      line-height: 1.7;
-      border: 1px solid var(--line);
-      overflow-wrap: anywhere;
-    }
-
-    .status.error {
-      display: block;
-      background: #fff2ef;
-      color: #a33c2c;
-      border-color: #efd0c8;
-    }
-
-    .status.success {
-      display: block;
-      background: #eff7ef;
-      color: #32633a;
-      border-color: #cfe2cf;
-    }
-
-    .divider {
-      display: flex;
-      align-items: center;
-      gap: 15px;
-      color: #aaa99f;
-      font-size: 10px;
-      margin: 25px 0;
-    }
-
-    .divider::before,
-    .divider::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: var(--line);
-    }
-
-    .login-text {
-      text-align: center;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .login-text a {
-      color: var(--accent);
-      font-weight: 700;
-    }
-
-    .security-note {
-      margin-top: 28px;
-      border-top: 1px solid var(--line);
-      padding-top: 18px;
-      font-size: 10px;
-      color: var(--muted);
-      text-align: center;
-      line-height: 1.8;
-    }
-
-    .footer-note {
-      text-align: center;
-      padding: 18px;
-      font-size: 10px;
-      color: var(--muted);
-      border-top: 1px solid var(--line);
-    }
-
-    @media (max-width: 900px) {
-      .main {
-        grid-template-columns: 1fr;
-      }
-
-      .visual-panel {
-        min-height: 310px;
-        padding: 35px;
-      }
-
-      .visual-content h1 {
-        font-size: 42px;
-      }
-
-      .register-panel {
-        padding: 55px 25px;
-      }
-    }
-
-    @media (max-width: 480px) {
-      .navbar {
-        height: 66px;
-        padding: 0 20px;
-      }
-
-      .brand {
-        font-size: 23px;
-      }
-
-      .visual-panel {
-        min-height: 270px;
-        padding: 28px;
-      }
-
-      .visual-content h1 {
-        font-size: 36px;
-      }
-
-      .register-heading h2 {
-        font-size: 36px;
-      }
-
-      .register-panel {
-        padding: 42px 20px;
-      }
-
-      .form-row {
         grid-template-columns: 1fr;
         gap: 0;
-      }
     }
-  </style>
+}
+</style>
+
 </head>
 
 <body>
 
-  <header class="navbar">
+<header class="navbar">
+
     <a href="../index.html" class="brand">
-      Lens <span>Circle</span>
+        LENS <span>CIRCLE</span>
     </a>
 
     <a href="../index.html" class="back-link">
-      ← Back to website
+        ← BACK TO WEBSITE
     </a>
-  </header>
 
-  <main class="main">
+</header>
+
+<main class="main">
 
     <section class="visual-panel">
-      <div class="visual-content">
 
-        <div class="eyebrow">Become a member</div>
+        <div class="visual-content">
 
-        <h1>See the world differently.</h1>
+            <div class="eyebrow">
+                An Exclusive Photography Collective
+            </div>
 
-        <p>
-          Join a community where photographs become stories,
-          perspectives create connections and creativity
-          brings people together.
-        </p>
+            <h1>See beyond the ordinary.</h1>
 
-        <div class="visual-points">
-          <span>Discover photography from around the world</span>
-          <span>Participate in creative activities</span>
-          <span>Share your work and grow as a creator</span>
-          <span>Connect with a global photography community</span>
+            <p>
+                Photography is more than capturing moments.
+                It is about perspective, creativity and
+                individual expression.
+            </p>
+
+            <div class="visual-points">
+
+                <span>Discover exceptional photography</span>
+
+                <span>Connect with creative photographers</span>
+
+                <span>Participate in community competitions</span>
+
+                <span>Showcase your photographic perspective</span>
+
+            </div>
+
         </div>
 
-      </div>
     </section>
 
     <section class="register-panel">
-      <div class="register-card">
 
-        <div class="register-heading">
-          <div class="eyebrow">Free community membership</div>
-          <h2>Create your account.</h2>
-          <p>
-            Start your Lens Circle journey. All fields marked
-            with an asterisk are required.
-          </p>
-        </div>
+        <div class="register-card">
 
-        <form id="registerForm">
+            <div class="heading">
 
-          <div class="form-row">
+                <div class="eyebrow">
+                    Free Membership
+                </div>
 
-            <div class="form-group">
-              <label for="fullName">Full name *</label>
-              <input
-                type="text"
-                id="fullName"
-                name="fullName"
-                placeholder="Your name"
-                autocomplete="name"
-                maxlength="80"
-                required>
+                <h2>Join the Circle.</h2>
+
+                <p>
+                    Create your Lens Circle account and
+                    begin your photography journey.
+                    Membership is free.
+                </p>
+
             </div>
 
-            <div class="form-group">
-              <label for="username">Username *</label>
-              <input
-                type="text"
-                id="username"
-                name="username"
-                placeholder="yourusername"
-                autocomplete="username"
-                minlength="3"
-                maxlength="24"
-                pattern="[A-Za-z0-9_]+"
-                required>
+            <form id="registerForm">
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="fullName">
+                            Full Name *
+                        </label>
+
+                        <input
+                            type="text"
+                            id="fullName"
+                            autocomplete="name"
+                            placeholder="Your full name"
+                            maxlength="80"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="username">
+                            Username *
+                        </label>
+
+                        <input
+                            type="text"
+                            id="username"
+                            autocomplete="username"
+                            placeholder="yourusername"
+                            minlength="3"
+                            maxlength="24"
+                            pattern="[A-Za-z0-9_]+"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+                <p class="helper" style="margin-top:-10px;margin-bottom:19px;">
+                    Username must contain 3–24 letters,
+                    numbers or underscores.
+                </p>
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Email Address *
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        autocomplete="email"
+                        placeholder="you@example.com"
+                        maxlength="254"
+                        required
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="password">
+                        Create Password *
+                    </label>
+
+                    <div class="password-wrapper">
+
+                        <input
+                            type="password"
+                            id="password"
+                            autocomplete="new-password"
+                            placeholder="Create a strong password"
+                            minlength="10"
+                            maxlength="72"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="toggle-password"
+                            data-target="password"
+                        >
+                            SHOW
+                        </button>
+
+                    </div>
+
+                    <p class="helper">
+                        Minimum 10 characters.
+                        Use a combination of letters, numbers
+                        and symbols.
+                    </p>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="confirmPassword">
+                        Confirm Password *
+                    </label>
+
+                    <div class="password-wrapper">
+
+                        <input
+                            type="password"
+                            id="confirmPassword"
+                            autocomplete="new-password"
+                            placeholder="Enter password again"
+                            minlength="10"
+                            maxlength="72"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="toggle-password"
+                            data-target="confirmPassword"
+                        >
+                            SHOW
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="checkbox-row">
+
+                    <input
+                        type="checkbox"
+                        id="acceptTerms"
+                        required
+                    >
+
+                    <label for="acceptTerms">
+
+                        I agree to the
+
+                        <a href="../legal/terms.html" target="_blank" rel="noopener">
+                            Terms of Service
+                        </a>,
+
+                        <a href="../legal/guidelines.html" target="_blank" rel="noopener">
+                            Community Guidelines
+                        </a>
+
+                        and
+
+                        <a href="../legal/privacy.html" target="_blank" rel="noopener">
+                            Privacy Policy
+                        </a>.
+
+                    </label>
+
+                </div>
+
+                <button
+                    type="submit"
+                    class="submit-button"
+                    id="submitButton"
+                >
+                    CREATE MY ACCOUNT →
+                </button>
+
+                <div
+                    class="status"
+                    id="statusMessage"
+                    role="status"
+                    aria-live="polite"
+                ></div>
+
+            </form>
+
+            <div class="divider">
+                ALREADY A MEMBER?
             </div>
 
-          </div>
+            <p class="login-text">
 
-          <p class="helper-text" style="margin-top:-9px;margin-bottom:18px;">
-            Username: 3–24 characters, using letters, numbers
-            and underscores only.
-          </p>
+                Welcome back.
 
-          <div class="form-group">
-            <label for="email">Email address *</label>
-            <input
-              type="email"
-              id="email"
-              name="email"
-              placeholder="you@example.com"
-              autocomplete="email"
-              maxlength="254"
-              required>
-          </div>
+                <a href="login.html">
+                    Sign in to your account
+                </a>
 
-          <div class="form-group">
-            <label for="password">Create password *</label>
-
-            <div class="password-wrapper">
-              <input
-                type="password"
-                id="password"
-                name="password"
-                placeholder="Create a strong password"
-                autocomplete="new-password"
-                minlength="10"
-                maxlength="72"
-                required>
-
-              <button
-                type="button"
-                class="toggle-password"
-                data-target="password">
-                SHOW
-              </button>
-            </div>
-
-            <p class="helper-text">
-              Use at least 10 characters. A mixture of letters,
-              numbers and symbols is recommended.
             </p>
-          </div>
 
-          <div class="form-group">
-            <label for="confirmPassword">Confirm password *</label>
-
-            <div class="password-wrapper">
-              <input
-                type="password"
-                id="confirmPassword"
-                name="confirmPassword"
-                placeholder="Enter your password again"
-                autocomplete="new-password"
-                minlength="10"
-                maxlength="72"
-                required>
-
-              <button
-                type="button"
-                class="toggle-password"
-                data-target="confirmPassword">
-                SHOW
-              </button>
+            <div class="security-note">
+                Free membership. No subscription fees.
+                <br>
+                © <span id="year"></span> Lens Circle.
             </div>
-          </div>
 
-          <div class="checkbox-row">
-            <input
-              type="checkbox"
-              id="acceptTerms"
-              name="acceptTerms"
-              required>
-
-            <label for="acceptTerms">
-              I have read and agree to the
-              <a href="../legal/terms.html" target="_blank" rel="noopener">
-                Terms of Service
-              </a>
-              and
-              <a href="../legal/guidelines.html" target="_blank" rel="noopener">
-                Community Guidelines
-              </a>.
-              I acknowledge the
-              <a href="../legal/privacy.html" target="_blank" rel="noopener">
-                Privacy Policy
-              </a>.
-            </label>
-          </div>
-
-          <button
-            type="submit"
-            class="submit-button"
-            id="submitButton">
-            Create my account →
-          </button>
-
-          <div
-            class="status"
-            id="statusMessage"
-            role="status"
-            aria-live="polite">
-          </div>
-
-        </form>
-
-        <div class="divider">ALREADY A MEMBER?</div>
-
-        <p class="login-text">
-          Welcome back.
-          <a href="login.html">Sign in to your account</a>
-        </p>
-
-        <div class="security-note">
-          Your account is created through secure authentication.
-          Never share your password or verification codes.
-          <br><br>
-          © <span id="year"></span> Lens Circle
         </div>
 
-      </div>
     </section>
 
-  </main>
+</main>
 
-  <footer class="footer-note">
-    The world, through your lens.
-  </footer>
+<footer class="footer">
+    THE ART OF SEEING DIFFERENTLY
+</footer>
 
-  <!-- DIRECT SUPABASE INITIALIZATION -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../assets/js/supabase-client.js"></script>
 
-  <script>
+<script>
+(function () {
     "use strict";
 
-    /*
-    ========================================================
-    LENS CIRCLE - REGISTRATION
-    Direct Supabase client initialization
-    ========================================================
-    */
+    const client = window.LensCircle;
 
-    const SUPABASE_URL =
-      "https://cmqxweqbepfsslghxaog.supabase.co";
-
-    const SUPABASE_PUBLISHABLE_KEY =
-      "sb_publishable_9UdYM-0Csw-RMv1FTRJqLQ_U6G704SI";
-
-    let supabaseClient = null;
-
-    // Initialize Supabase
-    function initializeSupabase() {
-      if (
-        !window.supabase ||
-        typeof window.supabase.createClient !== "function"
-      ) {
-        console.error("Lens Circle: Supabase SDK did not load.");
-        return false;
-      }
-
-      try {
-        supabaseClient = window.supabase.createClient(
-          SUPABASE_URL,
-          SUPABASE_PUBLISHABLE_KEY,
-          {
-            auth: {
-              autoRefreshToken: true,
-              persistSession: true,
-              detectSessionInUrl: true
-            }
-          }
-        );
-
-        console.info("Lens Circle: Registration client initialized.");
-        return true;
-
-      } catch (error) {
-        console.error("Supabase initialization error:", error);
-        return false;
-      }
-    }
-
-    const supabaseReady = initializeSupabase();
-
-    // Form elements
     const form = document.getElementById("registerForm");
+
     const fullNameInput = document.getElementById("fullName");
     const usernameInput = document.getElementById("username");
     const emailInput = document.getElementById("email");
     const passwordInput = document.getElementById("password");
-    const confirmPasswordInput = document.getElementById("confirmPassword");
-    const submitButton = document.getElementById("submitButton");
-    const statusMessage = document.getElementById("statusMessage");
+    const confirmPasswordInput =
+        document.getElementById("confirmPassword");
 
-    // Status messages
+    const submitButton =
+        document.getElementById("submitButton");
+
+    const statusMessage =
+        document.getElementById("statusMessage");
+
+    document.getElementById("year").textContent =
+        new Date().getFullYear();
+
     function showStatus(message, type) {
-      statusMessage.textContent = message;
-      statusMessage.className = "status " + type;
+        statusMessage.textContent = message;
+        statusMessage.className = "status show " + type;
     }
 
     function clearStatus() {
-      statusMessage.textContent = "";
-      statusMessage.className = "status";
+        statusMessage.textContent = "";
+        statusMessage.className = "status";
     }
+
+    if (!client || !client.configured || !client.db) {
+
+        showStatus(
+            "Registration service is unavailable. Please refresh the page.",
+            "error"
+        );
+
+        submitButton.disabled = true;
+        return;
+    }
+
+    const db = client.db;
 
     // Password visibility
-    document.querySelectorAll(".toggle-password").forEach(button => {
-      button.addEventListener("click", () => {
-        const target = document.getElementById(button.dataset.target);
-        const isPassword = target.type === "password";
 
-        target.type = isPassword ? "text" : "password";
-        button.textContent = isPassword ? "HIDE" : "SHOW";
-      });
-    });
+    document.querySelectorAll(".toggle-password")
+        .forEach(button => {
+
+            button.addEventListener("click", function () {
+
+                const target = document.getElementById(
+                    button.dataset.target
+                );
+
+                const show = target.type === "password";
+
+                target.type = show ? "text" : "password";
+
+                button.textContent = show ? "HIDE" : "SHOW";
+
+            });
+
+        });
 
     // Username formatting
-    usernameInput.addEventListener("input", () => {
-      usernameInput.value = usernameInput.value
-        .replace(/[^A-Za-z0-9_]/g, "")
-        .toLowerCase();
+
+    usernameInput.addEventListener("input", function () {
+
+        this.value = this.value
+            .replace(/[^A-Za-z0-9_]/g, "")
+            .toLowerCase();
+
     });
 
-    // Password matching validation
-    function validatePasswordMatch() {
-      confirmPasswordInput.setCustomValidity(
-        confirmPasswordInput.value &&
-        confirmPasswordInput.value !== passwordInput.value
-          ? "Passwords do not match."
-          : ""
-      );
+    // Password validation
+
+    function validatePasswords() {
+
+        confirmPasswordInput.setCustomValidity(
+            confirmPasswordInput.value &&
+            confirmPasswordInput.value !== passwordInput.value
+                ? "Passwords do not match."
+                : ""
+        );
+
     }
 
-    confirmPasswordInput.addEventListener("input", validatePasswordMatch);
-    passwordInput.addEventListener("input", validatePasswordMatch);
+    passwordInput.addEventListener("input", validatePasswords);
 
-    // Check existing session
+    confirmPasswordInput.addEventListener(
+        "input",
+        validatePasswords
+    );
+
+    // Existing session check
+
     async function checkExistingSession() {
-      if (!supabaseClient) return;
 
-      try {
-        const { data, error } =
-          await supabaseClient.auth.getSession();
+        try {
 
-        if (error) throw error;
+            const { data, error } = await db.auth.getSession();
 
-        if (data.session) {
-          window.location.replace("dashboard.html");
+            if (error) throw error;
+
+            if (!data.session) return;
+
+            const { data: role, error: roleError } =
+                await db.rpc("get_my_role");
+
+            if (!roleError && String(role).toLowerCase() === "member") {
+
+                window.location.replace("dashboard.html");
+
+                return;
+            }
+
+            showStatus(
+                "An existing staff or other account session was detected. Sign out before creating a new member account.",
+                "error"
+            );
+
+        } catch (error) {
+
+            console.error("Session check:", error);
+
         }
 
-      } catch (error) {
-        console.error("Session check failed:", error);
-      }
     }
 
     // Registration
-    form.addEventListener("submit", async event => {
-      event.preventDefault();
-      clearStatus();
 
-      if (!supabaseReady || !supabaseClient) {
-        showStatus(
-          "The registration service could not be loaded. Please refresh the page or try again later.",
-          "error"
-        );
-        return;
-      }
+    form.addEventListener("submit", async function (event) {
 
-      const fullName = fullNameInput.value.trim();
-      const username = usernameInput.value.trim().toLowerCase();
-      const email = emailInput.value.trim().toLowerCase();
-      const password = passwordInput.value;
-      const confirmPassword = confirmPasswordInput.value;
-      const acceptedTerms =
-        document.getElementById("acceptTerms").checked;
+        event.preventDefault();
+        clearStatus();
 
-      if (fullName.length < 2) {
-        showStatus("Please enter your full name.", "error");
-        fullNameInput.focus();
-        return;
-      }
+        const fullName = fullNameInput.value.trim();
 
-      if (!/^[a-z0-9_]{3,24}$/.test(username)) {
-        showStatus(
-          "Username must contain 3–24 letters, numbers or underscores.",
-          "error"
-        );
-        usernameInput.focus();
-        return;
-      }
+        const username = usernameInput.value.trim().toLowerCase();
 
-      if (email.length > 254) {
-        showStatus("Please enter a valid email address.", "error");
-        emailInput.focus();
-        return;
-      }
+        const email = emailInput.value.trim().toLowerCase();
 
-      if (password.length < 10 || password.length > 72) {
-        showStatus(
-          "Your password must contain between 10 and 72 characters.",
-          "error"
-        );
-        passwordInput.focus();
-        return;
-      }
+        const password = passwordInput.value;
 
-      if (password !== confirmPassword) {
-        showStatus("Your passwords do not match.", "error");
-        confirmPasswordInput.focus();
-        return;
-      }
+        const confirmPassword = confirmPasswordInput.value;
 
-      if (!acceptedTerms) {
-        showStatus(
-          "Please accept the Terms of Service and Community Guidelines.",
-          "error"
-        );
-        return;
-      }
+        const acceptedTerms =
+            document.getElementById("acceptTerms").checked;
 
-      submitButton.disabled = true;
-      submitButton.textContent = "Creating your account...";
+        // Validation
 
-      try {
-        const redirectUrl =
-          window.location.origin +
-          window.location.pathname.replace(
-            /register\.html$/,
-            "dashboard.html"
-          );
+        if (fullName.length < 2) {
 
-        const { data, error } =
-          await supabaseClient.auth.signUp({
-            email: email,
-            password: password,
+            showStatus(
+                "Please enter your full name.",
+                "error"
+            );
 
-            options: {
-              emailRedirectTo: redirectUrl,
+            fullNameInput.focus();
+            return;
+        }
 
-              data: {
-                full_name: fullName,
-                username: username
-              }
+        if (!/^[a-z0-9_]{3,24}$/.test(username)) {
+
+            showStatus(
+                "Username must contain 3–24 letters, numbers or underscores.",
+                "error"
+            );
+
+            usernameInput.focus();
+            return;
+        }
+
+        if (!email || email.length > 254) {
+
+            showStatus(
+                "Please enter a valid email address.",
+                "error"
+            );
+
+            emailInput.focus();
+            return;
+        }
+
+        if (password.length < 10 || password.length > 72) {
+
+            showStatus(
+                "Password must contain between 10 and 72 characters.",
+                "error"
+            );
+
+            passwordInput.focus();
+            return;
+        }
+
+        if (password !== confirmPassword) {
+
+            showStatus(
+                "Your passwords do not match.",
+                "error"
+            );
+
+            confirmPasswordInput.focus();
+            return;
+        }
+
+        if (!acceptedTerms) {
+
+            showStatus(
+                "Please accept the Terms and Community Guidelines.",
+                "error"
+            );
+
+            return;
+        }
+
+        submitButton.disabled = true;
+
+        submitButton.textContent = "CREATING ACCOUNT...";
+
+        try {
+
+            const redirectUrl = new URL(
+                "dashboard.html",
+                window.location.href
+            ).href;
+
+            const { data, error } =
+                await db.auth.signUp({
+
+                    email: email,
+
+                    password: password,
+
+                    options: {
+
+                        emailRedirectTo: redirectUrl,
+
+                        data: {
+                            full_name: fullName,
+                            username: username
+                        }
+
+                    }
+
+                });
+
+            if (error) throw error;
+
+            if (data.session) {
+
+                showStatus(
+                    "Your account has been created. Opening your member dashboard...",
+                    "success"
+                );
+
+                window.location.replace("dashboard.html");
+
+                return;
             }
-          });
 
-        if (error) {
-          throw error;
+            showStatus(
+                "Registration successful! Please check your email and verify your address. You can then sign in to Lens Circle.",
+                "success"
+            );
+
+            form.reset();
+
+        } catch (error) {
+
+            console.error("Registration error:", error);
+
+            let message = error.message ||
+                "Unable to create your account.";
+
+            const lowerMessage = message.toLowerCase();
+
+            if (
+                lowerMessage.includes("already registered") ||
+                lowerMessage.includes("already exists")
+            ) {
+
+                message =
+                    "An account may already exist with this email. Please sign in instead.";
+
+            }
+
+            showStatus(message, "error");
+
+        } finally {
+
+            submitButton.disabled = false;
+
+            submitButton.textContent = "CREATE MY ACCOUNT →";
+
         }
 
-        if (data.session) {
-          showStatus(
-            "Your account has been created successfully. Opening your member dashboard...",
-            "success"
-          );
-
-          window.location.replace("dashboard.html");
-          return;
-        }
-
-        showStatus(
-          "Your registration request has been received. Check your email for the verification link. After verifying your address, sign in to continue.",
-          "success"
-        );
-
-        form.reset();
-
-      } catch (error) {
-        console.error("Registration error:", error);
-
-        let message =
-          error.message || "Unable to create your account.";
-
-        if (
-          message.toLowerCase().includes("already registered") ||
-          message.toLowerCase().includes("already exists")
-        ) {
-          message =
-            "An account may already exist with this email address. Try signing in instead.";
-        }
-
-        showStatus(message, "error");
-
-      } finally {
-        submitButton.disabled = false;
-        submitButton.textContent = "Create my account →";
-      }
     });
 
-    // Footer year
-    document.getElementById("year").textContent =
-      new Date().getFullYear();
-
-    // Start session check
     checkExistingSession();
 
-  </script>
+})();
+</script>
 
 </body>
 </html>
-```

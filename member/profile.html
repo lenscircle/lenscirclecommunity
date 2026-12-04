@@ -1,1191 +1,1805 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f7f6f2">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
 
-  <title>My Profile | Lens Circle</title>
-  <meta name="description" content="Manage your Lens Circle photography profile.">
+<title>My Profile | Lens Circle</title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-  <style>
-    :root {
-      --paper: #f7f6f2;
-      --white: #fff;
-      --ink: #252722;
-      --muted: #777970;
-      --line: #e7e4dc;
-      --accent: #a85e42;
-      --accent-light: #f3e8e1;
-      --soft: #eeeae2;
-      --serif: "Playfair Display", Georgia, serif;
-      --sans: "DM Sans", Arial, sans-serif;
-    }
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+<style>
+:root {
+    --black: #090909;
+    --surface: #111110;
+    --surface2: #181816;
+    --ivory: #eeeae0;
+    --muted: #929087;
+    --gold: #bca47a;
+    --border: rgba(255,255,255,.10);
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'DM Sans', Arial, sans-serif;
+}
 
-    body {
-      background: var(--paper);
-      color: var(--ink);
-      font-family: var(--sans);
-      min-height: 100vh;
-    }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-    a {
-      text-decoration: none;
-      color: inherit;
-    }
+body {
+    background: var(--black);
+    color: var(--ivory);
+    font-family: var(--sans);
+    min-height: 100vh;
+}
 
-    button, input, textarea, select {
-      font: inherit;
-    }
+a {
+    text-decoration: none;
+    color: inherit;
+}
 
-    .topbar {
-      height: 72px;
-      padding: 0 5%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: var(--white);
-      border-bottom: 1px solid var(--line);
-    }
+button, input, textarea, select {
+    font: inherit;
+}
 
-    .brand {
-      font-family: var(--serif);
-      font-size: 25px;
-      font-weight: 700;
-    }
+.topbar {
+    height: 76px;
+    padding: 0 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
 
-    .brand span {
-      color: var(--accent);
-    }
+.brand {
+    font-family: var(--serif);
+    font-size: 29px;
+    letter-spacing: 1px;
+}
 
-    .topbar a.back {
-      font-size: 11px;
-      color: var(--muted);
-    }
+.brand span {
+    color: var(--gold);
+}
 
-    .topbar a.back:hover {
-      color: var(--accent);
-    }
+.back-link {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1px;
+}
 
-    .container {
-      max-width: 1100px;
-      margin: auto;
-      padding: 45px 25px 70px;
-    }
+.back-link:hover {
+    color: var(--gold);
+}
 
-    .page-heading {
-      margin-bottom: 32px;
-    }
+.container {
+    max-width: 1250px;
+    margin: auto;
+    padding: 50px 25px 75px;
+}
 
-    .eyebrow {
-      color: var(--accent);
-      font-size: 9px;
-      font-weight: 700;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      margin-bottom: 12px;
-    }
+.eyebrow {
+    color: var(--gold);
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+}
 
-    h1 {
-      font-family: var(--serif);
-      font-size: 43px;
-      font-weight: 500;
-      line-height: 1.15;
-      margin-bottom: 10px;
-    }
+.page-heading {
+    margin-bottom: 38px;
+}
 
-    .page-heading p {
-      font-size: 12px;
-      color: var(--muted);
-      line-height: 1.7;
-    }
+.page-heading h1 {
+    font-family: var(--serif);
+    font-size: 54px;
+    font-weight: 400;
+    line-height: 1;
+    margin-bottom: 15px;
+}
 
+.page-heading p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.9;
+}
+
+/* PROFILE LAYOUT */
+
+.profile-layout {
+    display: grid;
+    grid-template-columns: 320px minmax(0, 1fr);
+    gap: 23px;
+    align-items: start;
+}
+
+.sidebar {
+    display: grid;
+    gap: 18px;
+}
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 27px;
+}
+
+/* PROFILE CARD */
+
+.profile-card {
+    text-align: center;
+}
+
+.avatar {
+    width: 125px;
+    height: 125px;
+    margin: 5px auto 20px;
+    border-radius: 50%;
+    border: 1px solid var(--gold);
+    background: var(--surface2);
+    color: var(--gold);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    font-family: var(--serif);
+    font-size: 48px;
+}
+
+.avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile-card h2 {
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 400;
+    overflow-wrap: anywhere;
+}
+
+.username {
+    color: var(--gold);
+    font-size: 11px;
+    margin-top: 7px;
+}
+
+.member-badge {
+    display: inline-block;
+    margin-top: 17px;
+    padding: 8px 14px;
+    border: 1px solid rgba(188,164,122,.4);
+    color: var(--gold);
+    font-size: 9px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.avatar-actions {
+    margin-top: 24px;
+    padding-top: 21px;
+    border-top: 1px solid var(--border);
+}
+
+.upload-label {
+    display: inline-block;
+    padding: 12px 17px;
+    background: var(--gold);
+    color: #111;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.upload-label:hover {
+    background: var(--ivory);
+}
+
+.remove-photo {
+    display: block;
+    margin: 15px auto 0;
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 10px;
+    cursor: pointer;
+}
+
+.remove-photo:hover {
+    color: var(--gold);
+}
+
+.upload-note {
+    margin-top: 14px;
+    color: var(--muted);
+    font-size: 9px;
+    line-height: 1.8;
+}
+
+/* MEMBER ID */
+
+.id-card {
+    background: var(--surface2);
+    padding: 22px;
+    border: 1px solid var(--border);
+}
+
+.id-label {
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.member-id {
+    font-family: var(--serif);
+    font-size: 27px;
+    color: var(--gold);
+    margin-top: 11px;
+    overflow-wrap: anywhere;
+}
+
+.id-note {
+    color: var(--muted);
+    font-size: 9px;
+    margin-top: 8px;
+    line-height: 1.7;
+}
+
+/* COMPLETION */
+
+.completion-card {
+    padding: 22px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+}
+
+.completion-heading {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    margin-bottom: 15px;
+}
+
+.completion-heading span:last-child {
+    color: var(--gold);
+}
+
+.progress-track {
+    width: 100%;
+    height: 4px;
+    background: #30302b;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0;
+    background: var(--gold);
+    transition: width .4s;
+}
+
+.completion-card p {
+    color: var(--muted);
+    font-size: 9px;
+    margin-top: 13px;
+    line-height: 1.7;
+}
+
+/* FORM */
+
+.form-card {
+    padding: 32px;
+}
+
+.form-card h2 {
+    font-family: var(--serif);
+    font-size: 32px;
+    font-weight: 400;
+    margin-bottom: 9px;
+}
+
+.form-intro {
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.section-title {
+    padding: 19px 0 15px;
+    border-top: 1px solid var(--border);
+    margin-top: 8px;
+    color: var(--gold);
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.form-group {
+    margin-bottom: 19px;
+}
+
+.form-group label {
+    display: block;
+    color: #d7d2c7;
+    font-size: 10px;
+    margin-bottom: 10px;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 14px;
+    outline: none;
+    border: 1px solid var(--border);
+    background: var(--surface2);
+    color: var(--ivory);
+    font-size: 11px;
+    border-radius: 0;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    border-color: var(--gold);
+}
+
+.form-group input:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #77756d;
+}
+
+.form-group textarea {
+    min-height: 125px;
+    resize: vertical;
+    line-height: 1.8;
+}
+
+.form-group select option {
+    background: var(--surface2);
+    color: var(--ivory);
+}
+
+.field-note {
+    color: var(--muted);
+    font-size: 9px;
+    line-height: 1.7;
+    margin-top: 8px;
+}
+
+/* INTERESTS */
+
+.interests {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 9px;
+}
+
+.interest {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px;
+    border: 1px solid var(--border);
+    background: var(--surface2);
+    color: #c4c0b7;
+    font-size: 9px;
+    cursor: pointer;
+}
+
+.interest input {
+    width: auto;
+    accent-color: var(--gold);
+}
+
+.interest:has(input:checked) {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: rgba(188,164,122,.07);
+}
+
+/* BUTTONS */
+
+.form-actions {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    margin-top: 28px;
+    padding-top: 23px;
+    border-top: 1px solid var(--border);
+}
+
+.save-button {
+    padding: 15px 23px;
+    background: var(--gold);
+    color: #111;
+    border: 1px solid var(--gold);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+}
+
+.save-button:hover {
+    background: transparent;
+    color: var(--gold);
+}
+
+.save-button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.cancel-link {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.cancel-link:hover {
+    color: var(--gold);
+}
+
+/* STATUS */
+
+.status {
+    display: none;
+    padding: 15px;
+    margin-top: 19px;
+    font-size: 10px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.status.success {
+    display: block;
+    color: #a6d3a8;
+    background: #142017;
+    border: 1px solid #315b37;
+}
+
+.status.error {
+    display: block;
+    color: #ffaaa0;
+    background: #241311;
+    border: 1px solid #773d35;
+}
+
+.status.info {
+    display: block;
+    color: var(--gold-light);
+    background: #201c15;
+    border: 1px solid rgba(188,164,122,.3);
+}
+
+/* LOADING / ERROR */
+
+.loading {
+    padding: 90px 20px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.error-card {
+    max-width: 500px;
+    margin: 70px auto;
+    padding: 40px;
+    text-align: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+}
+
+.error-card h2 {
+    font-family: var(--serif);
+    font-size: 34px;
+    font-weight: 400;
+    margin-bottom: 15px;
+}
+
+.error-card p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.8;
+    margin-bottom: 23px;
+}
+
+.error-card a {
+    color: var(--gold);
+    font-size: 10px;
+}
+
+/* FOOTER */
+
+footer {
+    border-top: 1px solid var(--border);
+    padding: 22px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px) {
     .profile-layout {
-      display: grid;
-      grid-template-columns: 290px minmax(0, 1fr);
-      gap: 25px;
-      align-items: start;
+        grid-template-columns: 1fr;
     }
 
-    .card {
-      background: var(--white);
-      border: 1px solid var(--line);
-      padding: 27px;
+    .sidebar {
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
     }
 
-    .avatar-section {
-      text-align: center;
+    .form-card {
+        padding: 25px;
+    }
+}
+
+@media(max-width:600px) {
+    .container {
+        padding: 35px 16px 55px;
     }
 
-    .avatar {
-      width: 112px;
-      height: 112px;
-      border-radius: 50%;
-      background: var(--accent-light);
-      color: var(--accent);
-      display: grid;
-      place-items: center;
-      font-family: var(--serif);
-      font-size: 42px;
-      margin: 5px auto 17px;
-      overflow: hidden;
-      background-position: center;
-      background-size: cover;
+    .page-heading h1 {
+        font-size: 43px;
     }
 
-    .avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .avatar-section h2 {
-      font-family: var(--serif);
-      font-size: 23px;
-      font-weight: 500;
-      margin-bottom: 5px;
-      overflow-wrap: anywhere;
-    }
-
-    .username-display {
-      color: var(--accent);
-      font-size: 11px;
-      margin-bottom: 15px;
-    }
-
-    .member-label {
-      display: inline-block;
-      padding: 7px 11px;
-      background: var(--soft);
-      color: #66675f;
-      font-size: 9px;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-    }
-
-    .avatar-actions {
-      margin-top: 24px;
-      padding-top: 20px;
-      border-top: 1px solid var(--line);
-    }
-
-    .upload-button {
-      display: inline-block;
-      padding: 11px 15px;
-      background: var(--ink);
-      color: white;
-      font-size: 10px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .upload-button:hover {
-      background: var(--accent);
-    }
-
-    .remove-photo {
-      display: block;
-      margin: 13px auto 0;
-      border: 0;
-      background: transparent;
-      color: var(--muted);
-      font-size: 10px;
-      cursor: pointer;
-    }
-
-    .upload-note {
-      margin-top: 14px;
-      color: var(--muted);
-      font-size: 9px;
-      line-height: 1.7;
-    }
-
-    .profile-tips {
-      margin-top: 20px;
-      background: var(--soft);
-      padding: 19px;
-    }
-
-    .profile-tips h3 {
-      font-family: var(--serif);
-      font-weight: 500;
-      font-size: 18px;
-      margin-bottom: 10px;
-    }
-
-    .profile-tips p {
-      color: var(--muted);
-      font-size: 10px;
-      line-height: 1.8;
-    }
-
-    .form-card h2 {
-      font-family: var(--serif);
-      font-size: 25px;
-      font-weight: 500;
-      margin-bottom: 8px;
-    }
-
-    .form-intro {
-      color: var(--muted);
-      font-size: 10px;
-      line-height: 1.7;
-      margin-bottom: 25px;
-    }
-
-    .form-section-title {
-      font-size: 9px;
-      font-weight: 700;
-      color: var(--accent);
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      padding: 18px 0 14px;
-      border-top: 1px solid var(--line);
-      margin-top: 5px;
+    .sidebar {
+        grid-template-columns: 1fr;
     }
 
     .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-
-    .form-group {
-      margin-bottom: 17px;
-    }
-
-    label {
-      display: block;
-      font-size: 10px;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-
-    input, textarea, select {
-      width: 100%;
-      padding: 13px;
-      border: 1px solid var(--line);
-      background: white;
-      color: var(--ink);
-      font-size: 11px;
-      outline: none;
-      border-radius: 0;
-    }
-
-    input:focus, textarea:focus, select:focus {
-      border-color: var(--accent);
-    }
-
-    input:disabled {
-      background: #f3f1ec;
-      color: #85867e;
-      cursor: not-allowed;
-    }
-
-    textarea {
-      min-height: 115px;
-      resize: vertical;
-      line-height: 1.7;
-    }
-
-    .field-note {
-      color: var(--muted);
-      font-size: 9px;
-      line-height: 1.6;
-      margin-top: 7px;
+        grid-template-columns: 1fr;
+        gap: 0;
     }
 
     .interests {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-top: 5px;
+        grid-template-columns: repeat(2, 1fr);
     }
 
-    .interest-option {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      border: 1px solid var(--line);
-      padding: 10px;
-      cursor: pointer;
-      font-size: 10px;
-      font-weight: 500;
-    }
-
-    .interest-option input {
-      width: auto;
-      accent-color: var(--accent);
-    }
-
-    .interest-option:has(input:checked) {
-      background: var(--accent-light);
-      border-color: #d7b5a5;
+    .form-card {
+        padding: 20px;
     }
 
     .form-actions {
-      display: flex;
-      align-items: center;
-      gap: 15px;
-      margin-top: 27px;
-      padding-top: 22px;
-      border-top: 1px solid var(--line);
+        flex-direction: column;
+        align-items: stretch;
     }
 
     .save-button {
-      border: 0;
-      background: var(--ink);
-      color: white;
-      padding: 14px 22px;
-      font-size: 10px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .save-button:hover {
-      background: var(--accent);
-    }
-
-    .save-button:disabled {
-      opacity: .6;
-      cursor: not-allowed;
+        width: 100%;
     }
 
     .cancel-link {
-      font-size: 10px;
-      color: var(--muted);
-    }
-
-    .status {
-      display: none;
-      margin-top: 18px;
-      padding: 13px;
-      font-size: 10px;
-      line-height: 1.7;
-      overflow-wrap: anywhere;
-    }
-
-    .status.success {
-      display: block;
-      background: #eff7ef;
-      border: 1px solid #cfe2cf;
-      color: #32633a;
-    }
-
-    .status.error {
-      display: block;
-      background: #fff2ef;
-      border: 1px solid #efd0c8;
-      color: #a33c2c;
-    }
-
-    .status.info {
-      display: block;
-      background: #fbf5e9;
-      border: 1px solid #e9dcc2;
-      color: #71532e;
-    }
-
-    .loading {
-      padding: 70px 20px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    .error-card {
-      max-width: 500px;
-      margin: 70px auto;
-      padding: 35px;
-      background: white;
-      border: 1px solid var(--line);
-      text-align: center;
-    }
-
-    .error-card h2 {
-      font-family: var(--serif);
-      font-weight: 500;
-      font-size: 28px;
-      margin-bottom: 12px;
-    }
-
-    .error-card p {
-      color: var(--muted);
-      font-size: 11px;
-      line-height: 1.8;
-      margin-bottom: 18px;
-    }
-
-    .error-card a {
-      color: var(--accent);
-      font-size: 11px;
-      font-weight: 700;
-    }
-
-    footer {
-      border-top: 1px solid var(--line);
-      padding: 20px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 10px;
-    }
-
-    @media(max-width: 800px) {
-      .profile-layout {
-        grid-template-columns: 1fr;
-      }
-
-      .profile-sidebar {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 15px;
-      }
-
-      .profile-tips {
-        margin-top: 0;
-      }
-    }
-
-    @media(max-width: 560px) {
-      .container {
-        padding: 32px 16px 50px;
-      }
-
-      h1 {
-        font-size: 36px;
-      }
-
-      .card {
-        padding: 21px;
-      }
-
-      .profile-sidebar {
-        grid-template-columns: 1fr;
-      }
-
-      .form-row {
-        grid-template-columns: 1fr;
-        gap: 0;
-      }
-
-      .interests {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .form-actions {
-        align-items: stretch;
-        flex-direction: column;
-      }
-
-      .save-button {
-        width: 100%;
-      }
-
-      .cancel-link {
         text-align: center;
-      }
     }
-  </style>
+
+    .topbar {
+        padding: 0 19px;
+    }
+
+    .brand {
+        font-size: 25px;
+    }
+}
+</style>
 </head>
 
 <body>
 
-  <header class="topbar">
+<header class="topbar">
+
     <a href="../index.html" class="brand">
-      Lens <span>Circle</span>
+        LENS <span>CIRCLE</span>
     </a>
 
-    <a href="dashboard.html" class="back">
-      ← Back to dashboard
+    <a href="dashboard.html" class="back-link">
+        ← BACK TO DASHBOARD
     </a>
-  </header>
 
-  <main class="container" id="mainContent">
+</header>
+
+<main class="container">
+
+    <!-- LOADING -->
 
     <div class="loading" id="loading">
-      Loading your profile...
+        Preparing your profile...
     </div>
 
+    <!-- ERROR -->
+
     <section class="error-card" id="errorCard" hidden>
-      <h2>Profile unavailable.</h2>
-      <p id="errorText">
-        Please sign in to access your member profile.
-      </p>
-      <a href="login.html">Go to member sign in →</a>
+
+        <h2>Profile unavailable.</h2>
+
+        <p id="errorText">
+            Please sign in to access your profile.
+        </p>
+
+        <a href="login.html">
+            RETURN TO MEMBER LOGIN →
+        </a>
+
     </section>
+
+    <!-- PROFILE CONTENT -->
 
     <div id="profileContent" hidden>
 
-      <section class="page-heading">
-        <div class="eyebrow">Your identity at Lens Circle</div>
-        <h1>My profile.</h1>
-        <p>
-          Introduce yourself to the photography community.
-          Your profile is the beginning of your creator identity.
-        </p>
-      </section>
+        <section class="page-heading">
 
-      <div class="profile-layout">
-
-        <aside class="profile-sidebar">
-
-          <section class="card avatar-section">
-
-            <div class="avatar" id="avatarPreview">M</div>
-
-            <h2 id="previewName">Member Name</h2>
-
-            <div class="username-display" id="previewUsername">
-              @username
+            <div class="eyebrow">
+                Your Identity. Your Perspective.
             </div>
 
-            <span class="member-label">Lens Circle Member</span>
+            <h1>My Profile.</h1>
 
-            <div class="avatar-actions">
-
-              <label for="profilePhoto" class="upload-button">
-                Choose profile photo
-              </label>
-
-              <input
-                type="file"
-                id="profilePhoto"
-                accept="image/jpeg,image/png,image/webp"
-                hidden>
-
-              <button
-                type="button"
-                class="remove-photo"
-                id="removePhoto">
-                Remove preview photo
-              </button>
-
-              <p class="upload-note">
-                JPG, PNG or WebP. Maximum 2 MB.
-                This is currently a local preview;
-                permanent photo storage will be added with Supabase Storage.
-              </p>
-
-            </div>
-
-          </section>
-
-          <section class="profile-tips">
-            <h3>Make it yours.</h3>
             <p>
-              Share your photographic interests, creative approach
-              and the stories behind your work. Keep personal
-              information private if you do not want it public.
+                Every photographer has a story.
+                Tell yours to the Lens Circle community.
             </p>
-          </section>
-
-        </aside>
-
-        <section class="card form-card">
-
-          <h2>Profile information</h2>
-
-          <p class="form-intro">
-            Update your member information and creator introduction.
-            Changes are saved to your authenticated account metadata.
-          </p>
-
-          <form id="profileForm">
-
-            <div class="form-section-title">
-              Basic information
-            </div>
-
-            <div class="form-row">
-
-              <div class="form-group">
-                <label for="fullName">Display name *</label>
-                <input
-                  type="text"
-                  id="fullName"
-                  maxlength="80"
-                  autocomplete="name"
-                  required>
-              </div>
-
-              <div class="form-group">
-                <label for="username">Username *</label>
-                <input
-                  type="text"
-                  id="username"
-                  minlength="3"
-                  maxlength="24"
-                  pattern="[A-Za-z0-9_]+"
-                  required>
-                <p class="field-note">
-                  3–24 letters, numbers or underscores.
-                </p>
-              </div>
-
-            </div>
-
-            <div class="form-group">
-              <label for="email">Registered email</label>
-              <input
-                type="email"
-                id="email"
-                disabled>
-              <p class="field-note">
-                Email address is managed through account authentication.
-              </p>
-            </div>
-
-            <div class="form-row">
-
-              <div class="form-group">
-                <label for="location">Location</label>
-                <input
-                  type="text"
-                  id="location"
-                  maxlength="100"
-                  placeholder="City, Country">
-              </div>
-
-              <div class="form-group">
-                <label for="website">Portfolio or website</label>
-                <input
-                  type="url"
-                  id="website"
-                  maxlength="250"
-                  placeholder="https://example.com">
-              </div>
-
-            </div>
-
-            <div class="form-section-title">
-              Your photography identity
-            </div>
-
-            <div class="form-group">
-              <label for="bio">About you</label>
-              <textarea
-                id="bio"
-                maxlength="500"
-                placeholder="Tell the community about yourself, your photography journey and what inspires you..."></textarea>
-
-              <p class="field-note">
-                Maximum 500 characters.
-                <span id="bioCount">0 / 500</span>
-              </p>
-            </div>
-
-            <div class="form-group">
-              <label>Photography interests</label>
-
-              <div class="interests">
-
-                <label class="interest-option">
-                  <input type="checkbox" value="Landscape">
-                  Landscape
-                </label>
-
-                <label class="interest-option">
-                  <input type="checkbox" value="Portrait">
-                  Portrait
-                </label>
-
-                <label class="interest-option">
-                  <input type="checkbox" value="Street">
-                  Street
-                </label>
-
-                <label class="interest-option">
-                  <input type="checkbox" value="Wildlife">
-                  Wildlife
-                </label>
-
-                <label class="interest-option">
-                  <input type="checkbox" value="Architecture">
-                  Architecture
-                </label>
-
-                <label class="interest-option">
-                  <input type="checkbox" value="Macro">
-                  Macro
-                </label>
-
-                <label class="interest-option">
-                  <input type="checkbox" value="Travel">
-                  Travel
-                </label>
-
-                <label class="interest-option">
-                  <input type="checkbox" value="Documentary">
-                  Documentary
-                </label>
-
-                <label class="interest-option">
-                  <input type="checkbox" value="Minimalism">
-                  Minimalism
-                </label>
-
-                <label class="interest-option">
-                  <input type="checkbox" value="Fine Art">
-                  Fine Art
-                </label>
-
-                <label class="interest-option">
-                  <input type="checkbox" value="Astrophotography">
-                  Astrophotography
-                </label>
-
-                <label class="interest-option">
-                  <input type="checkbox" value="Other">
-                  Other
-                </label>
-
-              </div>
-            </div>
-
-            <div class="form-actions">
-
-              <button
-                type="submit"
-                class="save-button"
-                id="saveButton">
-                Save profile changes →
-              </button>
-
-              <a href="dashboard.html" class="cancel-link">
-                Cancel and return
-              </a>
-
-            </div>
-
-            <div
-              class="status"
-              id="statusMessage"
-              role="status"
-              aria-live="polite">
-            </div>
-
-          </form>
 
         </section>
 
-      </div>
+        <div class="profile-layout">
+
+            <!-- SIDEBAR -->
+
+            <aside class="sidebar">
+
+                <!-- PROFILE PREVIEW -->
+
+                <section class="card profile-card">
+
+                    <div class="avatar" id="avatarPreview">
+                        M
+                    </div>
+
+                    <h2 id="previewName">
+                        Member Name
+                    </h2>
+
+                    <div class="username" id="previewUsername">
+                        @username
+                    </div>
+
+                    <span class="member-badge">
+                        LENS CIRCLE MEMBER
+                    </span>
+
+                    <div class="avatar-actions">
+
+                        <label
+                            for="profilePhoto"
+                            class="upload-label"
+                        >
+                            CHANGE PROFILE PHOTO
+                        </label>
+
+                        <input
+                            type="file"
+                            id="profilePhoto"
+                            accept="image/jpeg,image/png,image/webp"
+                            hidden
+                        >
+
+                        <button
+                            type="button"
+                            class="remove-photo"
+                            id="removePhoto"
+                        >
+                            Remove photo preview
+                        </button>
+
+                        <p class="upload-note">
+                            JPG, PNG or WebP. Maximum 2 MB.
+                            Selected photos are previewed locally.
+                            Permanent uploads will be enabled
+                            after Storage configuration.
+                        </p>
+
+                    </div>
+
+                </section>
+
+                <!-- MEMBER ID -->
+
+                <section class="id-card">
+
+                    <div class="id-label">
+                        Your Lens Circle Identity
+                    </div>
+
+                    <div class="member-id" id="memberId">
+                        Not assigned
+                    </div>
+
+                    <p class="id-note">
+                        Your permanent Member ID is assigned
+                        by Lens Circle administration.
+                    </p>
+
+                </section>
+
+                <!-- COMPLETION -->
+
+                <section class="completion-card">
+
+                    <div class="completion-heading">
+
+                        <span>PROFILE COMPLETION</span>
+
+                        <span id="completionValue">0%</span>
+
+                    </div>
+
+                    <div class="progress-track">
+
+                        <div
+                            class="progress-fill"
+                            id="progressFill"
+                        ></div>
+
+                    </div>
+
+                    <p id="completionText">
+                        Complete your profile to introduce
+                        yourself to the community.
+                    </p>
+
+                </section>
+
+            </aside>
+
+            <!-- FORM -->
+
+            <section class="card form-card">
+
+                <h2>Profile information</h2>
+
+                <p class="form-intro">
+                    Manage your personal information,
+                    photography interests and creative identity.
+                </p>
+
+                <form id="profileForm">
+
+                    <!-- BASIC -->
+
+                    <div class="section-title">
+                        01 — Basic Information
+                    </div>
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+
+                            <label for="fullName">
+                                Full Name *
+                            </label>
+
+                            <input
+                                type="text"
+                                id="fullName"
+                                maxlength="80"
+                                autocomplete="name"
+                                required
+                            >
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="username">
+                                Username *
+                            </label>
+
+                            <input
+                                type="text"
+                                id="username"
+                                minlength="3"
+                                maxlength="24"
+                                pattern="[A-Za-z0-9_]+"
+                                required
+                            >
+
+                            <p class="field-note">
+                                3–24 letters, numbers or underscores.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="email">
+                            Registered Email
+                        </label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            disabled
+                        >
+
+                        <p class="field-note">
+                            Managed through account authentication.
+                        </p>
+
+                    </div>
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+
+                            <label for="location">
+                                Location
+                            </label>
+
+                            <input
+                                type="text"
+                                id="location"
+                                maxlength="100"
+                                placeholder="City, Country"
+                            >
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="website">
+                                Portfolio / Website
+                            </label>
+
+                            <input
+                                type="url"
+                                id="website"
+                                maxlength="250"
+                                placeholder="https://example.com"
+                            >
+
+                        </div>
+
+                    </div>
+
+                    <!-- SOCIAL -->
+
+                    <div class="section-title">
+                        02 — Social Presence
+                    </div>
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+
+                            <label for="instagram">
+                                Instagram Username
+                            </label>
+
+                            <input
+                                type="text"
+                                id="instagram"
+                                maxlength="100"
+                                placeholder="@yourusername"
+                            >
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="instagramLink">
+                                Other Photography Platform
+                            </label>
+
+                            <input
+                                type="url"
+                                id="instagramLink"
+                                maxlength="250"
+                                placeholder="https://example.com"
+                            >
+
+                        </div>
+
+                    </div>
+
+                    <!-- IDENTITY -->
+
+                    <div class="section-title">
+                        03 — Photography Identity
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="bio">
+                            About You
+                        </label>
+
+                        <textarea
+                            id="bio"
+                            maxlength="500"
+                            placeholder="Tell us about your photography journey, creative philosophy and what inspires you..."
+                        ></textarea>
+
+                        <p class="field-note">
+                            Maximum 500 characters.
+                            <span id="bioCount">0 / 500</span>
+                        </p>
+
+                    </div>
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+
+                            <label for="experience">
+                                Photography Experience
+                            </label>
+
+                            <select id="experience">
+
+                                <option value="">
+                                    Select experience
+                                </option>
+
+                                <option value="Beginner">
+                                    Beginner
+                                </option>
+
+                                <option value="Enthusiast">
+                                    Enthusiast
+                                </option>
+
+                                <option value="Intermediate">
+                                    Intermediate
+                                </option>
+
+                                <option value="Advanced">
+                                    Advanced
+                                </option>
+
+                                <option value="Professional">
+                                    Professional
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="equipment">
+                                Camera / Equipment
+                            </label>
+
+                            <input
+                                type="text"
+                                id="equipment"
+                                maxlength="200"
+                                placeholder="Camera, phone or lens"
+                            >
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>
+                            Photography Interests
+                        </label>
+
+                        <div class="interests">
+
+                            <label class="interest">
+                                <input type="checkbox" value="Landscape">
+                                Landscape
+                            </label>
+
+                            <label class="interest">
+                                <input type="checkbox" value="Portrait">
+                                Portrait
+                            </label>
+
+                            <label class="interest">
+                                <input type="checkbox" value="Street">
+                                Street
+                            </label>
+
+                            <label class="interest">
+                                <input type="checkbox" value="Wildlife">
+                                Wildlife
+                            </label>
+
+                            <label class="interest">
+                                <input type="checkbox" value="Architecture">
+                                Architecture
+                            </label>
+
+                            <label class="interest">
+                                <input type="checkbox" value="Macro">
+                                Macro
+                            </label>
+
+                            <label class="interest">
+                                <input type="checkbox" value="Travel">
+                                Travel
+                            </label>
+
+                            <label class="interest">
+                                <input type="checkbox" value="Documentary">
+                                Documentary
+                            </label>
+
+                            <label class="interest">
+                                <input type="checkbox" value="Minimalism">
+                                Minimalism
+                            </label>
+
+                            <label class="interest">
+                                <input type="checkbox" value="Fine Art">
+                                Fine Art
+                            </label>
+
+                            <label class="interest">
+                                <input type="checkbox" value="Astrophotography">
+                                Astrophotography
+                            </label>
+
+                            <label class="interest">
+                                <input type="checkbox" value="Automotive">
+                                Automotive
+                            </label>
+
+                            <label class="interest">
+                                <input type="checkbox" value="Mobile Photography">
+                                Mobile Photography
+                            </label>
+
+                            <label class="interest">
+                                <input type="checkbox" value="Nature">
+                                Nature
+                            </label>
+
+                            <label class="interest">
+                                <input type="checkbox" value="Other">
+                                Other
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                    <!-- SAVE -->
+
+                    <div class="form-actions">
+
+                        <button
+                            type="submit"
+                            class="save-button"
+                            id="saveButton"
+                        >
+                            SAVE PROFILE CHANGES →
+                        </button>
+
+                        <a
+                            href="dashboard.html"
+                            class="cancel-link"
+                        >
+                            Cancel and return
+                        </a>
+
+                    </div>
+
+                    <div
+                        class="status"
+                        id="statusMessage"
+                        role="status"
+                        aria-live="polite"
+                    ></div>
+
+                </form>
+
+            </section>
+
+        </div>
 
     </div>
 
-  </main>
+</main>
 
-  <footer>
-    © <span id="year"></span> Lens Circle. The world, through your lens.
-  </footer>
+<footer>
+    © <span id="year"></span> LENS CIRCLE
+    · THE ART OF SEEING DIFFERENTLY
+</footer>
 
-  <!-- SUPABASE SDK -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<!-- SUPABASE -->
 
-  <script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script src="../assets/js/supabase-client.js"></script>
+
+<script>
+(function () {
+
     "use strict";
 
-    /*
-    ========================================================
-    LENS CIRCLE - PROFILE PAGE
-    Direct Supabase initialization
-    ========================================================
-    */
-
-    const SUPABASE_URL =
-      "https://cmqxweqbepfsslghxaog.supabase.co";
-
-    const SUPABASE_PUBLISHABLE_KEY =
-      "sb_publishable_9UdYM-0Csw-RMv1FTRJqLQ_U6G704SI";
-
-    let supabaseClient = null;
-    let currentUser = null;
-    let previewObjectUrl = null;
-
-    // Initialize Supabase directly
-    if (
-      window.supabase &&
-      typeof window.supabase.createClient === "function"
-    ) {
-      try {
-        supabaseClient = window.supabase.createClient(
-          SUPABASE_URL,
-          SUPABASE_PUBLISHABLE_KEY,
-          {
-            auth: {
-              autoRefreshToken: true,
-              persistSession: true,
-              detectSessionInUrl: true
-            }
-          }
-        );
-
-        console.info(
-          "Lens Circle: Profile Supabase client initialized."
-        );
-
-      } catch (error) {
-        console.error(
-          "Lens Circle profile initialization failed:",
-          error
-        );
-      }
-
-    } else {
-      console.error("Lens Circle: Supabase SDK did not load.");
-    }
+    const app = window.LensCircle;
 
     const loading = document.getElementById("loading");
-    const profileContent = document.getElementById("profileContent");
+
+    const content = document.getElementById("profileContent");
+
     const errorCard = document.getElementById("errorCard");
+
     const errorText = document.getElementById("errorText");
 
-    const fullNameInput = document.getElementById("fullName");
-    const usernameInput = document.getElementById("username");
-    const emailInput = document.getElementById("email");
-    const locationInput = document.getElementById("location");
-    const websiteInput = document.getElementById("website");
-    const bioInput = document.getElementById("bio");
-    const avatarPreview = document.getElementById("avatarPreview");
-
     const form = document.getElementById("profileForm");
+
     const saveButton = document.getElementById("saveButton");
+
     const statusMessage = document.getElementById("statusMessage");
 
-    function showError(message) {
-      loading.hidden = true;
-      profileContent.hidden = true;
-      errorCard.hidden = false;
-      errorText.textContent = message;
-    }
+    const fullName = document.getElementById("fullName");
+
+    const username = document.getElementById("username");
+
+    const bio = document.getElementById("bio");
+
+    const avatar = document.getElementById("avatarPreview");
+
+    const photoInput = document.getElementById("profilePhoto");
+
+    let currentUser = null;
+
+    let previewObjectUrl = null;
+
+    let savedAvatarUrl = "";
+
+    document.getElementById("year").textContent =
+        new Date().getFullYear();
+
+    /* STATUS */
 
     function showStatus(message, type) {
-      statusMessage.textContent = message;
-      statusMessage.className = "status " + type;
+
+        statusMessage.textContent = message;
+
+        statusMessage.className = "status " + type;
+
     }
 
-    function updatePreview() {
-      const name = fullNameInput.value.trim() || "Member";
-      const username = usernameInput.value.trim() || "username";
+    function clearStatus() {
 
-      document.getElementById("previewName").textContent = name;
+        statusMessage.textContent = "";
 
-      document.getElementById("previewUsername").textContent =
-        "@" + username;
+        statusMessage.className = "status";
 
-      if (!previewObjectUrl) {
-        avatarPreview.textContent =
-          name.charAt(0).toUpperCase();
-      }
     }
 
-    function updateBioCount() {
-      document.getElementById("bioCount").textContent =
-        bioInput.value.length + " / 500";
+    /* ERROR */
+
+    function showError(message) {
+
+        loading.hidden = true;
+
+        content.hidden = true;
+
+        errorCard.hidden = false;
+
+        errorText.textContent = message;
+
     }
 
-    function getSelectedInterests() {
-      return Array.from(
-        document.querySelectorAll(
-          ".interest-option input:checked"
-        )
-      ).map(input => input.value);
-    }
+    /* SAFE IMAGE URL */
 
-    function setSelectedInterests(interests) {
-      const selected = Array.isArray(interests)
-        ? interests
-        : [];
+    function validImageUrl(url) {
 
-      document.querySelectorAll(
-        ".interest-option input"
-      ).forEach(input => {
-        input.checked = selected.includes(input.value);
-      });
-    }
+        try {
 
-    function populateProfile(user) {
-      const metadata = user.user_metadata || {};
+            const parsed = new URL(url);
 
-      fullNameInput.value = metadata.full_name || "";
-      usernameInput.value = metadata.username || "";
-      emailInput.value = user.email || "";
+            return parsed.protocol === "https:";
 
-      locationInput.value = metadata.location || "";
-      websiteInput.value = metadata.website || "";
-      bioInput.value = metadata.bio || "";
+        } catch {
 
-      setSelectedInterests(
-        metadata.photography_interests || []
-      );
+            return false;
 
-      if (metadata.avatar_url && !previewObjectUrl) {
-        avatarPreview.innerHTML = "";
-
-        const image = document.createElement("img");
-        image.src = metadata.avatar_url;
-        image.alt = "Profile photo";
-
-        avatarPreview.appendChild(image);
-      }
-
-      updatePreview();
-      updateBioCount();
-
-      loading.hidden = true;
-      profileContent.hidden = false;
-    }
-
-    async function initializeProfile() {
-      if (!supabaseClient) {
-        showError(
-          "The Supabase service could not be initialized. Refresh the page and try again. If the problem continues, check whether the Supabase SDK is loading."
-        );
-        return;
-      }
-
-      try {
-        const { data, error } =
-          await supabaseClient.auth.getSession();
-
-        if (error) throw error;
-
-        if (!data.session) {
-          window.location.replace("login.html");
-          return;
         }
 
-        currentUser = data.session.user;
-
-        populateProfile(currentUser);
-
-      } catch (error) {
-        console.error("Profile loading error:", error);
-
-        showError(
-          error.message ||
-          "Unable to load your member profile."
-        );
-      }
     }
 
-    // Live preview
-    fullNameInput.addEventListener(
-      "input",
-      updatePreview
-    );
+    /* AVATAR */
 
-    usernameInput.addEventListener("input", () => {
-      usernameInput.value = usernameInput.value
-        .replace(/[^A-Za-z0-9_]/g, "")
-        .toLowerCase();
+    function renderAvatar(url) {
 
-      updatePreview();
+        avatar.replaceChildren();
+
+        if (url && validImageUrl(url)) {
+
+            const image = document.createElement("img");
+
+            image.src = url;
+
+            image.alt = "Member profile photograph";
+
+            image.onerror = function () {
+
+                avatar.textContent =
+                    fullName.value.charAt(0).toUpperCase() || "M";
+
+            };
+
+            avatar.appendChild(image);
+
+        } else {
+
+            avatar.textContent =
+                fullName.value.charAt(0).toUpperCase() || "M";
+
+        }
+
+    }
+
+    /* PROFILE PREVIEW */
+
+    function updatePreview() {
+
+        const name = fullName.value.trim() || "Member";
+
+        const handle = username.value.trim() || "username";
+
+        document.getElementById("previewName").textContent = name;
+
+        document.getElementById("previewUsername").textContent =
+            "@" + handle;
+
+        if (!previewObjectUrl) {
+
+            renderAvatar(savedAvatarUrl);
+
+        }
+
+        updateCompletion();
+
+    }
+
+    /* BIO COUNTER */
+
+    function updateBioCount() {
+
+        document.getElementById("bioCount").textContent =
+            bio.value.length + " / 500";
+
+        updateCompletion();
+
+    }
+
+    /* INTERESTS */
+
+    function getInterests() {
+
+        return Array.from(
+            document.querySelectorAll(".interest input:checked")
+        ).map(input => input.value);
+
+    }
+
+    function setInterests(values) {
+
+        const selected = Array.isArray(values) ? values : [];
+
+        document.querySelectorAll(".interest input").forEach(input => {
+
+            input.checked = selected.includes(input.value);
+
+        });
+
+    }
+
+    /* COMPLETION */
+
+    function updateCompletion() {
+
+        const fields = [
+            fullName.value.trim(),
+            username.value.trim(),
+            document.getElementById("location").value.trim(),
+            document.getElementById("website").value.trim(),
+            document.getElementById("bio").value.trim(),
+            document.getElementById("instagram").value.trim(),
+            document.getElementById("experience").value,
+            document.getElementById("equipment").value.trim(),
+            getInterests().length > 0
+        ];
+
+        const completed = fields.filter(Boolean).length;
+
+        const percentage = Math.round(
+            (completed / fields.length) * 100
+        );
+
+        document.getElementById("completionValue").textContent =
+            percentage + "%";
+
+        document.getElementById("progressFill").style.width =
+            percentage + "%";
+
+        document.getElementById("completionText").textContent =
+            percentage === 100
+                ? "Your profile is complete. Your creative identity is ready."
+                : "Complete more profile information to introduce yourself to the community.";
+
+    }
+
+    /* POPULATE */
+
+    function populateProfile(user) {
+
+        const metadata = user.user_metadata || {};
+
+        fullName.value = metadata.full_name || "";
+
+        username.value = metadata.username || "";
+
+        document.getElementById("email").value =
+            user.email || "";
+
+        document.getElementById("location").value =
+            metadata.location || "";
+
+        document.getElementById("website").value =
+            metadata.website || "";
+
+        document.getElementById("instagram").value =
+            metadata.instagram || "";
+
+        document.getElementById("instagramLink").value =
+            metadata.instagram_link || "";
+
+        bio.value = metadata.bio || "";
+
+        document.getElementById("experience").value =
+            metadata.experience_level || "";
+
+        document.getElementById("equipment").value =
+            metadata.equipment || "";
+
+        setInterests(metadata.photography_interests || []);
+
+        savedAvatarUrl =
+            metadata.avatar_url || "";
+
+        document.getElementById("memberId").textContent =
+            metadata.member_id ||
+            metadata.lens_circle_id ||
+            "Not assigned";
+
+        updatePreview();
+
+        updateBioCount();
+
+        renderAvatar(savedAvatarUrl);
+
+        loading.hidden = true;
+
+        content.hidden = false;
+
+    }
+
+    /* INITIALIZATION */
+
+    async function initializeProfile() {
+
+        if (!app || !app.configured || !app.db) {
+
+            showError(
+                "Supabase authentication could not be initialized. Please refresh the page."
+            );
+
+            return;
+
+        }
+
+        try {
+
+            const user = await app.auth.getCurrentUser();
+
+            if (!user) {
+
+                window.location.replace("login.html");
+
+                return;
+
+            }
+
+            currentUser = user;
+
+            populateProfile(user);
+
+        } catch (error) {
+
+            console.error("Profile initialization:", error);
+
+            showError(
+                error.message || "Unable to load your profile."
+            );
+
+        }
+
+    }
+
+    /* LIVE UPDATES */
+
+    fullName.addEventListener("input", updatePreview);
+
+    username.addEventListener("input", function () {
+
+        this.value = this.value
+            .replace(/[^A-Za-z0-9_]/g, "")
+            .toLowerCase();
+
+        updatePreview();
+
     });
 
-    bioInput.addEventListener(
-      "input",
-      updateBioCount
-    );
+    bio.addEventListener("input", updateBioCount);
 
-    // Local profile photo preview
-    document.getElementById("profilePhoto").addEventListener(
-      "change",
-      event => {
+    document.querySelectorAll(
+        ".form-group input, .form-group select"
+    ).forEach(input => {
+
+        input.addEventListener("input", updateCompletion);
+
+        input.addEventListener("change", updateCompletion);
+
+    });
+
+    document.querySelectorAll(
+        ".interest input"
+    ).forEach(input => {
+
+        input.addEventListener("change", updateCompletion);
+
+    });
+
+    /* PROFILE PHOTO PREVIEW */
+
+    photoInput.addEventListener("change", function (event) {
+
         const file = event.target.files[0];
 
         if (!file) return;
 
-        const allowedTypes = [
-          "image/jpeg",
-          "image/png",
-          "image/webp"
+        const allowed = [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
         ];
 
-        if (!allowedTypes.includes(file.type)) {
-          showStatus(
-            "Please select a JPG, PNG or WebP image.",
-            "error"
-          );
+        if (!allowed.includes(file.type)) {
 
-          event.target.value = "";
-          return;
+            showStatus(
+                "Please select a JPG, PNG or WebP image.",
+                "error"
+            );
+
+            this.value = "";
+
+            return;
+
         }
 
         if (file.size > 2 * 1024 * 1024) {
-          showStatus(
-            "Your image must be smaller than 2 MB.",
-            "error"
-          );
 
-          event.target.value = "";
-          return;
+            showStatus(
+                "Profile photographs must be smaller than 2 MB.",
+                "error"
+            );
+
+            this.value = "";
+
+            return;
+
         }
 
         if (previewObjectUrl) {
-          URL.revokeObjectURL(previewObjectUrl);
+
+            URL.revokeObjectURL(previewObjectUrl);
+
         }
 
         previewObjectUrl = URL.createObjectURL(file);
 
-        avatarPreview.innerHTML = "";
+        avatar.replaceChildren();
 
         const image = document.createElement("img");
+
         image.src = previewObjectUrl;
-        image.alt = "Selected profile photo preview";
 
-        avatarPreview.appendChild(image);
+        image.alt = "Selected profile photograph";
 
-        showStatus(
-          "Photo preview updated. Permanent photo upload is not enabled yet.",
-          "info"
-        );
-      }
-    );
-
-    // Remove local preview
-    document.getElementById("removePhoto").addEventListener(
-      "click",
-      () => {
-        if (previewObjectUrl) {
-          URL.revokeObjectURL(previewObjectUrl);
-          previewObjectUrl = null;
-        }
-
-        document.getElementById("profilePhoto").value = "";
-
-        const name =
-          fullNameInput.value.trim() || "Member";
-
-        avatarPreview.textContent =
-          name.charAt(0).toUpperCase();
+        avatar.appendChild(image);
 
         showStatus(
-          "Local photo preview removed. No stored profile photo was changed.",
-          "info"
-        );
-      }
-    );
-
-    // Save profile metadata
-    form.addEventListener("submit", async event => {
-      event.preventDefault();
-
-      if (!supabaseClient || !currentUser) {
-        showStatus(
-          "Your account session is unavailable. Please sign in again.",
-          "error"
-        );
-        return;
-      }
-
-      const fullName = fullNameInput.value.trim();
-
-      const username =
-        usernameInput.value.trim().toLowerCase();
-
-      const location = locationInput.value.trim();
-      const website = websiteInput.value.trim();
-      const bio = bioInput.value.trim();
-
-      const interests = getSelectedInterests();
-
-      if (fullName.length < 2) {
-        showStatus(
-          "Please enter a valid display name.",
-          "error"
-        );
-        return;
-      }
-
-      if (!/^[a-z0-9_]{3,24}$/.test(username)) {
-        showStatus(
-          "Username must contain 3–24 letters, numbers or underscores.",
-          "error"
-        );
-        return;
-      }
-
-      if (website && !/^https?:\/\/.+/i.test(website)) {
-        showStatus(
-          "Enter a valid website URL beginning with https:// or http://.",
-          "error"
-        );
-        return;
-      }
-
-      saveButton.disabled = true;
-      saveButton.textContent = "Saving changes...";
-
-      try {
-        const { data, error } =
-          await supabaseClient.auth.updateUser({
-            data: {
-              full_name: fullName,
-              username: username,
-              location: location,
-              website: website,
-              bio: bio,
-              photography_interests: interests
-            }
-          });
-
-        if (error) throw error;
-
-        currentUser = data.user || currentUser;
-
-        populateProfile(currentUser);
-
-        showStatus(
-          "Your profile information has been saved to your account.",
-          "success"
+            "Profile photograph preview updated. Permanent image storage is not enabled yet.",
+            "info"
         );
 
-      } catch (error) {
-        console.error("Profile save error:", error);
-
-        showStatus(
-          error.message ||
-          "Unable to save your profile.",
-          "error"
-        );
-
-      } finally {
-        saveButton.disabled = false;
-        saveButton.textContent =
-          "Save profile changes →";
-      }
     });
 
-    // Authentication state monitoring
-    if (supabaseClient) {
-      supabaseClient.auth.onAuthStateChange(
-        (event, session) => {
-          if (event === "SIGNED_OUT" || !session) {
-            window.location.replace("login.html");
-          }
+    /* REMOVE PREVIEW */
+
+    document.getElementById("removePhoto")
+        .addEventListener("click", function () {
+
+            if (previewObjectUrl) {
+
+                URL.revokeObjectURL(previewObjectUrl);
+
+                previewObjectUrl = null;
+
+            }
+
+            photoInput.value = "";
+
+            renderAvatar(savedAvatarUrl);
+
+            showStatus(
+                "Local preview removed. No previously saved photo was deleted.",
+                "info"
+            );
+
+        });
+
+    /* VALIDATION */
+
+    function validOptionalUrl(value) {
+
+        if (!value) return true;
+
+        try {
+
+            const url = new URL(value);
+
+            return (
+                url.protocol === "https:" ||
+                url.protocol === "http:"
+            );
+
+        } catch {
+
+            return false;
+
         }
-      );
+
     }
 
-    // Footer year
-    document.getElementById("year").textContent =
-      new Date().getFullYear();
+    /* SAVE PROFILE */
 
-    // Initialize page
+    form.addEventListener("submit", async function (event) {
+
+        event.preventDefault();
+
+        clearStatus();
+
+        if (!currentUser || !app || !app.db) {
+
+            showStatus(
+                "Your session has expired. Please sign in again.",
+                "error"
+            );
+
+            return;
+
+        }
+
+        const name = fullName.value.trim();
+
+        const handle = username.value.trim().toLowerCase();
+
+        const location = document
+            .getElementById("location").value.trim();
+
+        const website = document
+            .getElementById("website").value.trim();
+
+        const instagram = document
+            .getElementById("instagram").value.trim();
+
+        const instagramLink = document
+            .getElementById("instagramLink").value.trim();
+
+        const biography = bio.value.trim();
+
+        const experience = document
+            .getElementById("experience").value;
+
+        const equipment = document
+            .getElementById("equipment").value.trim();
+
+        const interests = getInterests();
+
+        if (name.length < 2) {
+
+            showStatus(
+                "Please enter a valid display name.",
+                "error"
+            );
+
+            fullName.focus();
+
+            return;
+
+        }
+
+        if (!/^[a-z0-9_]{3,24}$/.test(handle)) {
+
+            showStatus(
+                "Username must contain 3–24 letters, numbers or underscores.",
+                "error"
+            );
+
+            username.focus();
+
+            return;
+
+        }
+
+        if (!validOptionalUrl(website)) {
+
+            showStatus(
+                "Enter a valid portfolio URL beginning with https:// or http://.",
+                "error"
+            );
+
+            return;
+
+        }
+
+        if (!validOptionalUrl(instagramLink)) {
+
+            showStatus(
+                "Enter a valid social profile URL.",
+                "error"
+            );
+
+            return;
+
+        }
+
+        if (biography.length > 500) {
+
+            showStatus(
+                "Your biography cannot exceed 500 characters.",
+                "error"
+            );
+
+            return;
+
+        }
+
+        saveButton.disabled = true;
+
+        saveButton.textContent = "SAVING PROFILE...";
+
+        try {
+
+            /*
+              Preserve existing user metadata.
+              Do not modify administrative roles,
+              member IDs or other system-managed fields.
+            */
+
+            const existingMetadata = currentUser.user_metadata || {};
+
+            const updatedMetadata = {
+
+                ...existingMetadata,
+
+                full_name: name,
+
+                username: handle,
+
+                location: location,
+
+                website: website,
+
+                instagram: instagram,
+
+                instagram_link: instagramLink,
+
+                bio: biography,
+
+                experience_level: experience,
+
+                equipment: equipment,
+
+                photography_interests: interests
+
+            };
+
+            const { data, error } =
+                await app.db.auth.updateUser({
+
+                    data: updatedMetadata
+
+                });
+
+            if (error) throw error;
+
+            currentUser = data.user || currentUser;
+
+            populateProfile(currentUser);
+
+            showStatus(
+                previewObjectUrl
+                    ? "Profile details saved. Your selected photograph is still a local preview and has not been uploaded."
+                    : "Your Lens Circle profile has been successfully updated.",
+                previewObjectUrl ? "info" : "success"
+            );
+
+        } catch (error) {
+
+            console.error("Profile save error:", error);
+
+            showStatus(
+                error.message || "Unable to save your profile.",
+                "error"
+            );
+
+        } finally {
+
+            saveButton.disabled = false;
+
+            saveButton.textContent =
+                "SAVE PROFILE CHANGES →";
+
+        }
+
+    });
+
+    /* AUTH STATE */
+
+    if (app && app.configured) {
+
+        app.auth.onAuthStateChange(function (event, session) {
+
+            if (event === "SIGNED_OUT" || !session) {
+
+                window.location.replace("login.html");
+
+            }
+
+        });
+
+    }
+
+    /* START */
+
     initializeProfile();
 
-  </script>
+})();
+</script>
 
 </body>
 </html>
-```
